@@ -9,7 +9,6 @@ import PlacementLogos from './components/PlacementLogos';
 import HeroVisual from './components/HeroVisual';
 import CaseStudyCard from './components/CaseStudyCard';
 import TrustStrip from './components/TrustStrip';
-import PlacementTicker from './components/PlacementTicker';
 import TutoringShowcase from './components/TutoringShowcase';
 import AppButtons, { PlayLogo } from './components/AppButtons';
 import { Phone, Send, ArrowRight, CheckCircle2 } from 'lucide-react';
@@ -149,8 +148,6 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <PlacementTicker />
-
       <Section tight>
         <Reveal>
           <div className="stats-band">
@@ -222,7 +219,7 @@ export default function Home() {
 
       <Section tight>
         <Reveal>
-          <div className="card" style={{ background: 'linear-gradient(135deg, rgba(26, 43, 95, 0.04) 0%, rgba(232, 146, 10, 0.04) 100%)', borderRadius: '24px', padding: '2.5rem 2rem', border: '1px solid rgba(26, 43, 95, 0.08)' }}>
+          <div className="card" style={{ background: 'linear-gradient(135deg, rgba(26, 43, 95, 0.035) 0%, rgba(37, 99, 235, 0.045) 100%)', borderRadius: '28px', padding: 'clamp(2.25rem, 4.5vw, 3.5rem) clamp(1.75rem, 4vw, 3rem)', border: '1px solid rgba(26, 43, 95, 0.08)' }}>
             <div className="split" style={{ alignItems: 'center' }}>
               <div>
                 <SectionHeader
@@ -231,11 +228,11 @@ export default function Home() {
                   description="Track scholarship milestones, review tutor feedback, practice exams, and get live updates directly on your phone or web browser."
                   align="left"
                 />
-                <div style={{ marginTop: '1.5rem' }}>
+                <div style={{ marginTop: '1.75rem' }}>
                   <AppButtons variant="dark" />
                 </div>
               </div>
-              <div style={{ textAlign: 'center', padding: '1.5rem', background: '#ffffff', borderRadius: '20px', boxShadow: '0 10px 30px rgba(0,0,0,0.04)' }}>
+              <div style={{ textAlign: 'center', padding: '2.25rem 2rem', background: '#ffffff', borderRadius: '22px', boxShadow: '0 10px 30px rgba(0,0,0,0.04)' }}>
                 <span style={{ fontSize: '0.8rem', color: 'var(--orange)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', display: 'block', marginBottom: '0.35rem' }}>Now Live on Mobile & Web</span>
                 <h3 style={{ fontSize: '1.35rem', color: 'var(--navy)', margin: '0 0 0.5rem 0' }}>Get the Eagle Pathway App</h3>
                 <p style={{ color: 'var(--muted)', fontSize: '0.9rem', lineHeight: 1.5, margin: '0 0 1rem 0' }}>

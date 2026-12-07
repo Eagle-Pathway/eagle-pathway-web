@@ -15,6 +15,20 @@ type Props = {
 export default function CaseStudyCard({ story, featured = false }: Props) {
   return (
     <article className={`case-study ${featured ? 'featured' : ''}`}>
+      <div
+        aria-hidden="true"
+        style={{
+          fontFamily: 'Georgia, serif',
+          fontSize: '2.75rem',
+          lineHeight: 0.7,
+          color: 'var(--orange)',
+          opacity: 0.45,
+          marginBottom: '0.75rem',
+          userSelect: 'none',
+        }}
+      >
+        “
+      </div>
       <p className="case-quote">“{story.quote}”</p>
       <div className="case-meta">
         <div>

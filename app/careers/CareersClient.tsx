@@ -19,15 +19,15 @@ export default function CareersClient({ initialCareers }: Props) {
         style={{
           background: '#111b40',
           color: '#ffffff',
-          padding: '4rem 1.5rem 3.5rem',
+          padding: '2.5rem 1.5rem 2.25rem',
           textAlign: 'center',
         }}
       >
-        <div style={{ maxWidth: '820px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '1020px', margin: '0 auto' }}>
           <h1
             style={{
-              fontSize: 'clamp(2.2rem, 5vw, 3.2rem)',
-              fontWeight: 800,
+              fontSize: 'clamp(1.9rem, 3.2vw, 2.55rem)',
+              fontWeight: 700,
               color: '#ffffff',
               margin: '0 0 0.5rem',
               letterSpacing: '-0.02em',
@@ -45,16 +45,16 @@ export default function CareersClient({ initialCareers }: Props) {
       </section>
 
       {/* Main Content Area */}
-      <section style={{ padding: '3.5rem 1.5rem 5rem', background: '#ffffff' }}>
-        <div style={{ maxWidth: '820px', margin: '0 auto' }}>
+      <section style={{ padding: '2.75rem 1.5rem 4.5rem', background: '#ffffff' }}>
+        <div style={{ maxWidth: '1020px', margin: '0 auto' }}>
           {/* Intro Paragraph */}
           <p
             style={{
-              fontSize: '1.05rem',
-              lineHeight: 1.65,
+              fontSize: '1.1rem',
+              lineHeight: 1.7,
               color: '#475569',
-              margin: '0 0 2.5rem',
-              maxWidth: '720px',
+              margin: '0 0 2.75rem',
+              maxWidth: '840px',
             }}
           >
             Eagle Pathway guides ambitious students from local classrooms to global scholarships and

@@ -5,6 +5,7 @@ import Section from '../components/Section';
 import SectionHeader from '../components/SectionHeader';
 import CaseStudyCard from '../components/CaseStudyCard';
 import PlacementLogos from '../components/PlacementLogos';
+import { ArrowRight } from 'lucide-react';
 import { stats, testimonials, site } from '../content/site';
 
 export const metadata: Metadata = {
@@ -19,32 +20,38 @@ export const metadata: Metadata = {
 export default function ResultsPage() {
   return (
     <>
-      <section className="page-head">
+      <section className="svc-hero">
         <div className="container">
-          <Reveal>
-            <span className="eyebrow">Results</span>
-            <h1>Outcomes that speak for themselves</h1>
-            <p>
-              We measure success by admissions, funding secured and families who finally had
-              visibility into the process.
-            </p>
-          </Reveal>
+          <div className="svc-hero-grid">
+            <Reveal className="svc-hero-copy">
+              <span className="eyebrow">Proven Results</span>
+              <h1>Outcomes that speak for themselves</h1>
+              <p>
+                We measure success by admissions, funding secured and families who finally had
+                visibility into the process.
+              </p>
+              <div className="svc-hero-ctas">
+                <a href="https://forms.gle/NL2oB6mHHUscnZo9A" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
+                  Book Consultation <ArrowRight size={18} />
+                </a>
+                <Link href="/services" className="btn btn-ghost btn-lg">
+                  Explore Services
+                </Link>
+              </div>
+            </Reveal>
+
+            <Reveal delay={80} className="svc-hero-bento">
+              {stats.map((s) => (
+                <div key={s.label} className="svc-bento-card">
+                  <strong className="svc-bento-stat">{s.value}</strong>
+                  <strong>{s.label}</strong>
+                  {'detail' in s && s.detail && <span>{s.detail}</span>}
+                </div>
+              ))}
+            </Reveal>
+          </div>
         </div>
       </section>
-
-      <Section tight>
-        <Reveal>
-          <div className="stats-band">
-            {stats.map((s) => (
-              <div className="stat" key={s.label}>
-                <strong>{s.value}</strong>
-                <span>{s.label}</span>
-                {s.detail && <small>{s.detail}</small>}
-              </div>
-            ))}
-          </div>
-        </Reveal>
-      </Section>
 
       <Reveal>
         <PlacementLogos />
@@ -58,7 +65,7 @@ export default function ResultsPage() {
             description="Names shortened for privacy. Outcomes verified by our advisory team."
           />
         </Reveal>
-        <div className="grid-3">
+        <div className="grid-2">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={i * 60}>
               <CaseStudyCard story={t} />

@@ -192,23 +192,52 @@ const refundPolicies = [
 export default function TermsPage() {
   return (
     <>
-      {/* Catchy Hero */}
-      <section className="page-head">
+      {/* Balanced Hero */}
+      <section className="svc-hero">
         <div className="container">
-          <Reveal>
-            <span className="eyebrow">Eagle Tutorials Services</span>
-            <h1>Simple, Fair & Transparent.</h1>
-            <p>
-              Everything you need to know about working with us — built on managed payments, professional tutoring, and total peace of mind for families and educators.
-            </p>
-          </Reveal>
+          <div className="svc-hero-grid">
+            <Reveal className="svc-hero-copy">
+              <span className="eyebrow">Eagle Tutorials Services</span>
+              <h1>Simple, Fair &amp; Transparent.</h1>
+              <p>
+                Everything you need to know about working with us — built on managed payments, professional tutoring, and total peace of mind for families and educators.
+              </p>
+              <div className="svc-hero-ctas">
+                <a href="tel:+251985705712" className="btn btn-primary btn-lg">
+                  <Phone size={18} /> Call +251 985 705 712
+                </a>
+                <a href="https://t.me/EagleTutorialsServices" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-lg">
+                  <Send size={18} /> @EagleTutorialsServices
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={80} className="svc-hero-bento">
+              {[
+                { title: 'Managed Parent Payments', detail: 'Families pay Eagle directly each month with official receipts' },
+                { title: 'Flexible Commission Plans', detail: '25% upfront + 20% monthly, or one-time 50% determined per job' },
+                { title: 'Replacement Guarantee', detail: 'Free tutor replacement for parents & equivalent jobs for tutors' },
+                { title: 'Verified Quality Ethics', detail: 'Strict punctuality, safety, and weekly parent progress reports' },
+              ].map((item) => (
+                <div key={item.title} className="svc-bento-card">
+                  <div className="svc-bento-top">
+                    <div className="svc-trust-icon">
+                      <CheckCircle2 size={14} />
+                    </div>
+                    <strong>{item.title}</strong>
+                  </div>
+                  <span>{item.detail}</span>
+                </div>
+              ))}
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* Two Pillars: Families & Tutors */}
       <section className="section">
         <div className="container">
-          <div className="grid-2" style={{ gap: '2rem' }}>
+          <div className="grid-2" style={{ gap: '2.25rem' }}>
             <Reveal delay={40}>
               <div
                 className="card"
@@ -216,34 +245,36 @@ export default function TermsPage() {
                   height: '100%',
                   borderTop: '4px solid var(--orange)',
                   background: '#ffffff',
+                  padding: '2.5rem',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.35rem' }}>
                   <div
                     style={{
-                      width: '42px',
-                      height: '42px',
-                      borderRadius: '50%',
+                      width: '48px',
+                      height: '48px',
+                      borderRadius: '14px',
                       background: 'var(--orange-light)',
                       color: 'var(--orange)',
                       display: 'grid',
                       placeItems: 'center',
+                      flexShrink: 0,
                     }}
                   >
                     <ShieldCheck size={24} />
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1.3rem', margin: 0 }}>For Parents & Families</h3>
-                    <span style={{ fontSize: '0.8rem', color: 'var(--muted)', fontWeight: 600 }}>Direct Payment to Eagle · Full Support</span>
+                    <h3 style={{ fontSize: '1.4rem', margin: 0, color: 'var(--navy)' }}>For Parents & Families</h3>
+                    <span style={{ fontSize: '0.86rem', color: 'var(--muted)', fontWeight: 600 }}>Direct Payment to Eagle · Full Support</span>
                   </div>
                 </div>
-                <p style={{ color: 'var(--muted)', fontSize: '0.95rem', marginBottom: '1.25rem', lineHeight: 1.6 }}>
+                <p style={{ color: 'var(--muted)', fontSize: '1rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>
                   You pay Eagle Tutorials Services directly — we manage your tutor, guarantee session quality, and handle replacements whenever needed.
                 </p>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
                   {parentHighlights.map((item) => (
-                    <li key={item} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', fontSize: '0.9rem', color: 'var(--ink)', fontWeight: 500 }}>
-                      <CheckCircle2 size={18} style={{ color: 'var(--orange)', flexShrink: 0, marginTop: '2px' }} />
+                    <li key={item} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.7rem', fontSize: '0.96rem', color: 'var(--ink)', fontWeight: 500, lineHeight: 1.55 }}>
+                      <CheckCircle2 size={19} style={{ color: 'var(--orange)', flexShrink: 0, marginTop: '2px' }} />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -258,34 +289,36 @@ export default function TermsPage() {
                   height: '100%',
                   borderTop: '4px solid var(--navy)',
                   background: '#ffffff',
+                  padding: '2.5rem',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.35rem' }}>
                   <div
                     style={{
-                      width: '42px',
-                      height: '42px',
-                      borderRadius: '50%',
-                      background: 'rgba(26, 43, 95, 0.1)',
+                      width: '48px',
+                      height: '48px',
+                      borderRadius: '14px',
+                      background: 'rgba(26, 43, 95, 0.08)',
                       color: 'var(--navy)',
                       display: 'grid',
                       placeItems: 'center',
+                      flexShrink: 0,
                     }}
                   >
                     <HeartHandshake size={24} />
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1.3rem', margin: 0 }}>For Educators & Tutors</h3>
-                    <span style={{ fontSize: '0.8rem', color: 'var(--muted)', fontWeight: 600 }}>Eagle-Determined Structure · 25% + 20% Monthly OR One-Time 50%</span>
+                    <h3 style={{ fontSize: '1.4rem', margin: 0, color: 'var(--navy)' }}>For Educators & Tutors</h3>
+                    <span style={{ fontSize: '0.86rem', color: 'var(--muted)', fontWeight: 600 }}>Eagle-Determined Structure · 25% + 20% Monthly OR One-Time 50%</span>
                   </div>
                 </div>
-                <p style={{ color: 'var(--muted)', fontSize: '0.95rem', marginBottom: '1.25rem', lineHeight: 1.6 }}>
+                <p style={{ color: 'var(--muted)', fontSize: '1rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>
                   Connect with motivated families, receive direct monthly payouts from Eagle Tutorials, and grow your professional tutoring career.
                 </p>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
                   {tutorHighlights.map((item) => (
-                    <li key={item} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', fontSize: '0.9rem', color: 'var(--ink)', fontWeight: 500 }}>
-                      <CheckCircle2 size={18} style={{ color: 'var(--navy)', flexShrink: 0, marginTop: '2px' }} />
+                    <li key={item} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.7rem', fontSize: '0.96rem', color: 'var(--ink)', fontWeight: 500, lineHeight: 1.55 }}>
+                      <CheckCircle2 size={19} style={{ color: 'var(--navy)', flexShrink: 0, marginTop: '2px' }} />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -305,24 +338,26 @@ export default function TermsPage() {
             <p>Clear rules designed for managed payment safety, tutor commitment, and quality assurance.</p>
           </Reveal>
 
-          <div className="grid-2" style={{ gap: '1.5rem' }}>
+          <div className="grid-2" style={{ gap: '2.25rem' }}>
             {policyCards.map((card, idx) => {
               const IconComp = card.icon;
               return (
                 <Reveal key={card.title} delay={idx * 70}>
-                  <div className="card" style={{ height: '100%', borderRadius: '16px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                        <IconComp size={22} style={{ color: card.color, flexShrink: 0 }} />
-                        <h3 style={{ fontSize: '1.15rem', margin: 0 }}>{card.title}</h3>
+                  <div className="card" style={{ height: '100%', borderRadius: '20px', padding: '2.4rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', gap: '1rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: card.bg, display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                          <IconComp size={21} style={{ color: card.color }} />
+                        </div>
+                        <h3 style={{ fontSize: '1.25rem', margin: 0, color: 'var(--navy)' }}>{card.title}</h3>
                       </div>
                       <span
                         style={{
                           background: card.bg,
                           color: card.color,
-                          padding: '0.25rem 0.75rem',
+                          padding: '0.3rem 0.85rem',
                           borderRadius: '99px',
-                          fontSize: '0.75rem',
+                          fontSize: '0.78rem',
                           fontWeight: 700,
                           flexShrink: 0,
                         }}
@@ -330,9 +365,9 @@ export default function TermsPage() {
                         {card.tag}
                       </span>
                     </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                       {card.points.map((pt, pIdx) => (
-                        <p key={pIdx} style={{ margin: 0, color: 'var(--muted)', fontSize: '0.93rem', lineHeight: 1.65 }}>
+                        <p key={pIdx} style={{ margin: 0, color: 'var(--muted)', fontSize: '0.98rem', lineHeight: 1.7 }}>
                           {pt.replace(/\*\*(.*?)\*\*/g, '$1')}
                         </p>
                       ))}
@@ -356,52 +391,53 @@ export default function TermsPage() {
             </p>
           </Reveal>
 
-          <div className="grid-2" style={{ gap: '1.5rem' }}>
+          <div className="grid-2" style={{ gap: '2.25rem' }}>
             {refundPolicies.map((policy, idx) => (
               <Reveal key={policy.num} delay={idx * 60}>
                 <div
                   className="card"
                   style={{
                     height: '100%',
-                    borderRadius: '16px',
+                    borderRadius: '20px',
+                    padding: '2.4rem',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'flex-start',
                     background: '#ffffff',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.75rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.1rem' }}>
                     <span
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        width: '28px',
-                        height: '28px',
-                        borderRadius: '8px',
+                        width: '34px',
+                        height: '34px',
+                        borderRadius: '10px',
                         background: 'rgba(232, 146, 10, 0.12)',
                         color: 'var(--orange)',
-                        fontSize: '0.85rem',
+                        fontSize: '0.92rem',
                         fontWeight: 800,
                         flexShrink: 0,
                       }}
                     >
                       {policy.num}
                     </span>
-                    <h3 style={{ fontSize: '1.15rem', color: 'var(--navy)', margin: 0 }}>
+                    <h3 style={{ fontSize: '1.25rem', color: 'var(--navy)', margin: 0 }}>
                       {policy.title}
                     </h3>
                   </div>
 
-                  <p style={{ color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.65, margin: 0, marginBottom: policy.options ? '0.75rem' : '0.5rem' }}>
+                  <p style={{ color: 'var(--muted)', fontSize: '0.98rem', lineHeight: 1.7, margin: 0, marginBottom: policy.options ? '1rem' : '0.75rem' }}>
                     {policy.text}
                   </p>
 
                   {policy.options && (
-                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: policy.tail ? '0.75rem' : '0' }}>
+                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.7rem', marginBottom: policy.tail ? '1rem' : '0' }}>
                       {policy.options.map((opt, oIdx) => (
-                        <li key={oIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--ink)', lineHeight: 1.5 }}>
-                          <CheckCircle2 size={16} style={{ color: 'var(--orange)', flexShrink: 0, marginTop: '3px' }} />
+                        <li key={oIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', fontSize: '0.95rem', color: 'var(--ink)', lineHeight: 1.6 }}>
+                          <CheckCircle2 size={17} style={{ color: 'var(--orange)', flexShrink: 0, marginTop: '3px' }} />
                           <span>{opt}</span>
                         </li>
                       ))}
@@ -409,7 +445,7 @@ export default function TermsPage() {
                   )}
 
                   {policy.tail && (
-                    <p style={{ color: 'var(--muted)', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>
+                    <p style={{ color: 'var(--muted)', fontSize: '0.95rem', lineHeight: 1.68, margin: 0 }}>
                       {policy.tail}
                     </p>
                   )}
@@ -429,21 +465,21 @@ export default function TermsPage() {
             <p>A structured, hassle-free experience for parents and tutors alike.</p>
           </Reveal>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '3.75rem' }}>
             {/* Parents Journey */}
             <div>
-              <h3 style={{ fontSize: '1.3rem', color: 'var(--navy)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <UserCheck size={20} className="text-amber-600" /> For Parents
+              <h3 style={{ fontSize: '1.4rem', color: 'var(--navy)', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <UserCheck size={22} className="text-amber-600" /> For Parents
               </h3>
-              <div className="grid-4" style={{ gap: '1rem' }}>
+              <div className="grid-4" style={{ gap: '1.65rem' }}>
                 {parentProcess.map((p, i) => (
                   <Reveal key={p.step} delay={i * 60}>
-                    <div className="card" style={{ height: '100%', padding: '1.25rem' }}>
-                      <span style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--orange)', display: 'block', marginBottom: '0.35rem' }}>
+                    <div className="card" style={{ height: '100%', padding: '2rem' }}>
+                      <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--orange)', display: 'block', marginBottom: '0.6rem', letterSpacing: '0.06em' }}>
                         STEP {p.step}
                       </span>
-                      <h4 style={{ fontSize: '1rem', marginBottom: '0.4rem' }}>{p.title}</h4>
-                      <p style={{ color: 'var(--muted)', fontSize: '0.85rem', lineHeight: 1.5, margin: 0 }}>{p.desc}</p>
+                      <h4 style={{ fontSize: '1.12rem', marginBottom: '0.6rem', color: 'var(--navy)' }}>{p.title}</h4>
+                      <p style={{ color: 'var(--muted)', fontSize: '0.94rem', lineHeight: 1.65, margin: 0 }}>{p.desc}</p>
                     </div>
                   </Reveal>
                 ))}
@@ -452,18 +488,18 @@ export default function TermsPage() {
 
             {/* Tutors Journey */}
             <div>
-              <h3 style={{ fontSize: '1.3rem', color: 'var(--navy)', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <FileCheck size={20} className="text-amber-600" /> For Tutors
+              <h3 style={{ fontSize: '1.4rem', color: 'var(--navy)', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <FileCheck size={22} className="text-amber-600" /> For Tutors
               </h3>
-              <div className="grid-4" style={{ gap: '1rem' }}>
+              <div className="grid-4" style={{ gap: '1.65rem' }}>
                 {tutorProcess.map((t, i) => (
                   <Reveal key={t.step} delay={i * 60}>
-                    <div className="card" style={{ height: '100%', padding: '1.25rem' }}>
-                      <span style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--navy)', display: 'block', marginBottom: '0.35rem' }}>
+                    <div className="card" style={{ height: '100%', padding: '2rem' }}>
+                      <span style={{ fontSize: '0.82rem', fontWeight: 800, color: 'var(--navy)', display: 'block', marginBottom: '0.6rem', letterSpacing: '0.06em' }}>
                         STEP {t.step}
                       </span>
-                      <h4 style={{ fontSize: '1rem', marginBottom: '0.4rem' }}>{t.title}</h4>
-                      <p style={{ color: 'var(--muted)', fontSize: '0.85rem', lineHeight: 1.5, margin: 0 }}>{t.desc}</p>
+                      <h4 style={{ fontSize: '1.12rem', marginBottom: '0.6rem', color: 'var(--navy)' }}>{t.title}</h4>
+                      <p style={{ color: 'var(--muted)', fontSize: '0.94rem', lineHeight: 1.65, margin: 0 }}>{t.desc}</p>
                     </div>
                   </Reveal>
                 ))}
@@ -482,15 +518,15 @@ export default function TermsPage() {
             <p>Our mandatory standards for professional tutoring in Ethiopia.</p>
           </Reveal>
 
-          <div className="grid-2" style={{ gap: '1.25rem' }}>
+          <div className="grid-2" style={{ gap: '2.25rem' }}>
             {codeOfConduct.map((item, idx) => (
               <Reveal key={item.title} delay={idx * 60}>
-                <div className="card" style={{ height: '100%', background: '#ffffff' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', color: 'var(--navy)' }}>
-                    <Award size={18} style={{ color: 'var(--orange)' }} />
-                    <h3 style={{ fontSize: '1.1rem', margin: 0 }}>{item.title}</h3>
+                <div className="card" style={{ height: '100%', background: '#ffffff', padding: '2.35rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.85rem', color: 'var(--navy)' }}>
+                    <Award size={20} style={{ color: 'var(--orange)', flexShrink: 0 }} />
+                    <h3 style={{ fontSize: '1.22rem', margin: 0 }}>{item.title}</h3>
                   </div>
-                  <p style={{ color: 'var(--muted)', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>{item.text}</p>
+                  <p style={{ color: 'var(--muted)', fontSize: '0.98rem', lineHeight: 1.7, margin: 0 }}>{item.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -507,15 +543,15 @@ export default function TermsPage() {
             <p>Quick answers about payments, tutor management, and commission structure.</p>
           </Reveal>
 
-          <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <div style={{ maxWidth: '1040px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             {policyFaqs.map((faq, idx) => (
               <Reveal key={faq.q} delay={idx * 50}>
-                <div className="card" style={{ padding: '1.25rem 1.5rem' }}>
-                  <h3 style={{ fontSize: '1.05rem', color: 'var(--navy)', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <HelpCircle size={18} style={{ color: 'var(--orange)', flexShrink: 0 }} />
+                <div className="card" style={{ padding: '1.75rem 2.1rem' }}>
+                  <h3 style={{ fontSize: '1.15rem', color: 'var(--navy)', marginBottom: '0.65rem', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                    <HelpCircle size={20} style={{ color: 'var(--orange)', flexShrink: 0 }} />
                     {faq.q}
                   </h3>
-                  <p style={{ color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.6, margin: 0, paddingLeft: '1.75rem' }}>
+                  <p style={{ color: 'var(--muted)', fontSize: '0.98rem', lineHeight: 1.7, margin: 0, paddingLeft: '1.9rem' }}>
                     {faq.a}
                   </p>
                 </div>
@@ -528,30 +564,30 @@ export default function TermsPage() {
             <div
               className="card"
               style={{
-                marginTop: '3rem',
+                marginTop: '3.75rem',
                 background: 'linear-gradient(135deg, var(--navy) 0%, #0f172a 100%)',
                 color: '#ffffff',
-                borderRadius: '20px',
-                padding: '2.25rem 2rem',
+                borderRadius: '24px',
+                padding: '3.25rem 2.5rem',
                 textAlign: 'center',
               }}
             >
               <div
                 style={{
-                  width: '48px',
-                  height: '48px',
+                  width: '54px',
+                  height: '54px',
                   borderRadius: '50%',
                   background: 'rgba(232, 146, 10, 0.2)',
                   color: 'var(--orange)',
                   display: 'grid',
                   placeItems: 'center',
-                  margin: '0 auto 1rem',
+                  margin: '0 auto 1.25rem',
                 }}
               >
-                <Sparkles size={24} />
+                <Sparkles size={26} />
               </div>
-              <h3 style={{ color: '#ffffff', fontSize: '1.4rem', marginBottom: '0.5rem' }}>Need Personal Assistance or Guidance?</h3>
-              <p style={{ color: '#94a3b8', fontSize: '0.95rem', maxWidth: '580px', margin: '0 auto 1.5rem' }}>
+              <h3 style={{ color: '#ffffff', fontSize: '1.6rem', marginBottom: '0.65rem' }}>Need Personal Assistance or Guidance?</h3>
+              <p style={{ color: '#cbd5e1', fontSize: '1.02rem', lineHeight: 1.65, maxWidth: '680px', margin: '0 auto 1.85rem' }}>
                 Our operations team is available to assist families and tutors with matching, feedback, and payment verifications.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center', alignItems: 'center' }}>

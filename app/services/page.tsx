@@ -7,7 +7,7 @@ import DestinationCard from '../components/services/DestinationCard';
 import MentorshipCard from '../components/services/MentorshipCard';
 import ProcessTimeline from '../components/services/ProcessTimeline';
 import FAQ from '../components/services/FAQ';
-import { Check } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import { site } from '../content/site';
 
 export const metadata: Metadata = {
@@ -149,10 +149,22 @@ export default function ServicesPage() {
   ];
 
   const trustIndicators = [
-    'Scholarship Strategy',
-    'University Application Support',
-    'Personal Mentorship',
-    'Visa Preparation',
+    {
+      title: 'Scholarship Strategy',
+      detail: 'Tailored university shortlists & full-funding roadmaps',
+    },
+    {
+      title: 'Application Support',
+      detail: 'SOPs, CVs, essays & recommendation guidance',
+    },
+    {
+      title: 'Personal Mentorship',
+      detail: '1-on-1 weekly tracking with dedicated advisors',
+    },
+    {
+      title: 'Visa & Test Prep',
+      detail: 'Mock embassy interviews, SAT, IELTS & TOEFL coaching',
+    },
   ];
 
   const servicesJsonLd = {
@@ -177,24 +189,35 @@ export default function ServicesPage() {
       {/* Hero Section */}
       <section className="svc-hero">
         <div className="container">
-          <Reveal className="svc-hero-inner">
-            <h1>Your Complete Pathway to Global Education Opportunities</h1>
-            <p>From university selection to scholarship applications and visa preparation, Eagle Pathway provides strategic guidance to help Ethiopian and African students achieve their international education goals.</p>
-            <div className="svc-hero-ctas">
-              <a href="https://forms.gle/eUrPE13Gt2GL4D3y9" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">Scholarship Bootcamp</a>
-              <a href="https://forms.gle/NL2oB6mHHUscnZo9A" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-lg">Apply with Us</a>
-            </div>
-            <div className="svc-trust-strip">
+          <div className="svc-hero-grid">
+            <Reveal className="svc-hero-copy">
+              <span className="eyebrow">Global Admissions &amp; Academic Advisory</span>
+              <h1>Your Complete Pathway to Global Education Opportunities</h1>
+              <p>From university selection to scholarship applications and visa preparation, Eagle Pathway provides strategic guidance to help Ethiopian and African students achieve their international education goals.</p>
+              <div className="svc-hero-ctas">
+                <a href="https://forms.gle/eUrPE13Gt2GL4D3y9" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
+                  Scholarship Bootcamp <ArrowRight size={18} />
+                </a>
+                <a href="https://forms.gle/NL2oB6mHHUscnZo9A" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-lg">
+                  Apply with Us
+                </a>
+              </div>
+            </Reveal>
+
+            <Reveal delay={80} className="svc-hero-bento">
               {trustIndicators.map((indicator, i) => (
-                <div key={i} className="svc-trust-item">
-                  <div className="svc-trust-icon">
-                    <Check size={14} />
+                <div key={i} className="svc-bento-card">
+                  <div className="svc-bento-top">
+                    <div className="svc-trust-icon">
+                      <Check size={14} />
+                    </div>
+                    <strong>{indicator.title}</strong>
                   </div>
-                  <span>{indicator}</span>
+                  <span>{indicator.detail}</span>
                 </div>
               ))}
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </section>
 

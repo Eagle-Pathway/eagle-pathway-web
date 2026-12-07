@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, Languages, Award, ShieldCheck, Zap, LineChart, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { BookOpen, Languages, Award, ShieldCheck, Zap, LineChart, ArrowRight, CheckCircle2, Phone, Send } from 'lucide-react';
 import Reveal from './Reveal';
 import { site } from '@/app/content/site';
 
@@ -49,13 +49,13 @@ export default function TutoringShowcase() {
       <div className="container">
         {/* Header */}
         <Reveal className="section-head text-center">
-          <span className="eyebrow" style={{ background: 'rgba(234, 88, 12, 0.1)', color: 'var(--orange)', padding: '0.4rem 1rem', borderRadius: '99px', fontWeight: 600 }}>
+          <span className="eyebrow">
             Vetted 1-on-1 Tutoring
           </span>
           <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', marginTop: '0.75rem', marginBottom: '0.75rem' }}>
             Any Subject. Any Grade. <span className="accent-text">Matched Fast.</span>
           </h2>
-          <p style={{ maxWidth: '680px', margin: '0 auto', color: 'var(--muted)', fontSize: '1.1rem' }}>
+          <p style={{ maxWidth: '800px', margin: '0 auto', color: 'var(--muted)', fontSize: '1.125rem', lineHeight: 1.7 }}>
             Whether your student needs to master school coursework, excel in standardized exam prep, or build language fluency, we pair you with verified expert tutors in under 48 hours.
           </p>
         </Reveal>
@@ -176,9 +176,15 @@ export default function TutoringShowcase() {
             <div className="banner-content">
               <h3>Parents: Need a tutor right now?</h3>
               <p style={{ marginBottom: '0.75rem' }}>Call our direct hotline or message our Tutoring Telegram for immediate tutor matching.</p>
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', fontSize: '0.95rem', fontWeight: 600 }}>
-                <span>📞 Call: <a href={`tel:${site.tutoring.phone1}`} style={{ color: '#fbbf24', textDecoration: 'underline' }}>{site.tutoring.phone1Display}</a></span>
-                <span>📩 Telegram: <a href={site.tutoring.telegram} target="_blank" rel="noreferrer" style={{ color: '#38bdf8', textDecoration: 'underline' }}>{site.tutoring.handle}</a></span>
+              <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap', fontSize: '0.95rem', fontWeight: 600, alignItems: 'center' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <Phone size={15} style={{ color: '#93c5fd' }} />
+                  Call: <a href={`tel:${site.tutoring.phone1}`} style={{ color: '#ffffff', textDecoration: 'underline' }}>{site.tutoring.phone1Display}</a>
+                </span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <Send size={15} style={{ color: '#7dd3fc' }} />
+                  Telegram: <a href={site.tutoring.telegram} target="_blank" rel="noreferrer" style={{ color: '#7dd3fc', textDecoration: 'underline' }}>{site.tutoring.handle}</a>
+                </span>
               </div>
             </div>
             <div className="banner-action">
@@ -186,7 +192,7 @@ export default function TutoringShowcase() {
                 href={`tel:${site.tutoring.phone1}`}
                 className="btn btn-light btn-lg"
               >
-                📞 Call Direct Hotline
+                <Phone size={17} /> Call Direct Hotline
               </a>
               <a
                 href={site.tutoring.telegram}
@@ -195,7 +201,7 @@ export default function TutoringShowcase() {
                 className="btn btn-ghost btn-lg text-white"
                 style={{ borderColor: 'rgba(255,255,255,0.4)', color: '#fff', background: 'rgba(255,255,255,0.1)' }}
               >
-                📩 Message Telegram
+                <Send size={17} /> Message Telegram
               </a>
             </div>
           </div>

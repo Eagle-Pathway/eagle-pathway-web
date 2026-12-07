@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Reveal from '../components/Reveal';
 import Icon from '../components/Icon';
+import { ArrowRight, Check } from 'lucide-react';
 import { stats, site } from '../content/site';
 
 export const metadata: Metadata = {
@@ -47,6 +49,11 @@ const coreValues = [
     icon: 'plane',
     title: 'Global Citizenship',
     description: 'We prepare students to thrive as responsible citizens of an interconnected world.',
+  },
+  {
+    icon: 'tracking',
+    title: 'Accountability',
+    description: 'We track clear weekly milestones so students and families always have complete visibility.',
   },
 ];
 
@@ -130,16 +137,45 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="page-head">
+      <section className="svc-hero">
         <div className="container">
-          <Reveal>
-            <span className="eyebrow">About EaglePathway</span>
-            <h1>Empowering Every Learner.<br />Connecting Every Opportunity.</h1>
-            <p>
-              Africa&apos;s next-generation education technology and global mobility company — guiding
-              learners from the classroom to global success.
-            </p>
-          </Reveal>
+          <div className="svc-hero-grid">
+            <Reveal className="svc-hero-copy">
+              <span className="eyebrow">About EaglePathway</span>
+              <h1>Empowering Every Learner.<br />Connecting Every Opportunity.</h1>
+              <p>
+                Africa&apos;s next-generation education technology and global mobility company — guiding
+                learners from the classroom to global success.
+              </p>
+              <div className="svc-hero-ctas">
+                <Link href="/services" className="btn btn-primary btn-lg">
+                  Explore Services <ArrowRight size={18} />
+                </Link>
+                <Link href="/contact" className="btn btn-ghost btn-lg">
+                  Contact Us
+                </Link>
+              </div>
+            </Reveal>
+
+            <Reveal delay={80} className="svc-hero-bento">
+              {[
+                { title: 'Founded in 2019', detail: 'Headquartered in Addis Ababa, serving students nationwide & abroad' },
+                { title: '3 Integrated Divisions', detail: 'Learning, Global Mobility & Opportunity Matching under one roof' },
+                { title: 'AI Learning Platform', detail: 'Web & Android portal tracking lessons, milestones & applications' },
+                { title: '4 Continents Reached', detail: 'Students placed in Canada, UK, USA, Germany, Italy & Asia' },
+              ].map((item) => (
+                <div key={item.title} className="svc-bento-card">
+                  <div className="svc-bento-top">
+                    <div className="svc-trust-icon">
+                      <Check size={14} />
+                    </div>
+                    <strong>{item.title}</strong>
+                  </div>
+                  <span>{item.detail}</span>
+                </div>
+              ))}
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -166,7 +202,7 @@ export default function AboutPage() {
               </p>
             </Reveal>
             <Reveal delay={120}>
-              <div className="stats-band" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
+              <div className="stats-band stats-band-2">
                 {stats.map((s) => (
                   <div className="stat" key={s.label}>
                     <strong>{s.value}</strong>
@@ -258,7 +294,7 @@ export default function AboutPage() {
               identity — from first lesson to final placement.
             </p>
           </Reveal>
-          <div className="grid-2" style={{ gap: '1.5rem' }}>
+          <div className="grid-2">
             {techFeatures.map((feat, i) => (
               <Reveal key={feat.title} className="card" delay={i * 70}>
                 <div style={{ marginBottom: '1rem', color: 'var(--navy)' }}>
@@ -279,7 +315,7 @@ export default function AboutPage() {
             <span className="eyebrow">What we stand for</span>
             <h2>Our Core Values</h2>
           </Reveal>
-          <div className="grid-4" style={{ gap: '1.25rem' }}>
+          <div className="grid-4">
             {coreValues.map((v, i) => (
               <Reveal key={v.title} delay={i * 50}>
                 <div className="card" style={{ textAlign: 'center', height: '100%' }}>
@@ -303,7 +339,7 @@ export default function AboutPage() {
             <h2>Our Impact Goals</h2>
             <p>Building Africa&apos;s most impactful education technology platform, one learner at a time.</p>
           </Reveal>
-          <div className="stats-band" style={{ gridTemplateColumns: 'repeat(4, 1fr)', marginTop: '2rem' }}>
+          <div className="stats-band" style={{ marginTop: '2rem' }}>
             {impactGoals.map((g, i) => (
               <Reveal key={g.label} delay={i * 60}>
                 <div className="stat" style={{ textAlign: 'center' }}>

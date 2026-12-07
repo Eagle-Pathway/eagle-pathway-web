@@ -30,7 +30,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="section">
-        <div className="container" style={{ maxWidth: '800px', margin: '0 auto' }}>
+        <div className="container" style={{ maxWidth: '1040px', margin: '0 auto' }}>
           {/* Section 1 */}
           <Reveal delay={100}>
             <div className="content-block" style={{ marginBottom: '2.5rem' }}>

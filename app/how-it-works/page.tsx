@@ -5,6 +5,7 @@ import Icon from '../components/Icon';
 import Section from '../components/Section';
 import SectionHeader from '../components/SectionHeader';
 import AppButtons from '../components/AppButtons';
+import { ArrowRight, Check } from 'lucide-react';
 import { steps, features, faqs, site } from '../content/site';
 
 export const metadata: Metadata = {
@@ -49,16 +50,45 @@ export default function HowItWorksPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify([howToSchema, faqSchema]) }}
       />
-      <section className="page-head">
+      <section className="svc-hero">
         <div className="container">
-          <Reveal>
-            <span className="eyebrow">How it works</span>
-            <h1>A clear path, from week one</h1>
-            <p>
-              No guesswork. Every engagement follows a structured plan with milestones,
-              owners and weekly tracking.
-            </p>
-          </Reveal>
+          <div className="svc-hero-grid">
+            <Reveal className="svc-hero-copy">
+              <span className="eyebrow">How it works</span>
+              <h1>A clear path, from week one</h1>
+              <p>
+                No guesswork. Every engagement follows a structured plan with milestones,
+                owners and weekly tracking.
+              </p>
+              <div className="svc-hero-ctas">
+                <a href="https://forms.gle/NL2oB6mHHUscnZo9A" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
+                  Book Consultation <ArrowRight size={18} />
+                </a>
+                <Link href="/services" className="btn btn-ghost btn-lg">
+                  View Services
+                </Link>
+              </div>
+            </Reveal>
+
+            <Reveal delay={80} className="svc-hero-bento">
+              {[
+                { title: 'Shared Roadmap', detail: 'Clear milestones, owners, and deadlines from day one' },
+                { title: 'Weekly Parent Updates', detail: 'Structured visibility into progress and next steps' },
+                { title: 'AI Study Guide', detail: 'Built-in portal assistant for practice and essay outlines' },
+                { title: '1-on-1 Advisor Access', detail: 'Direct messaging and live guidance from anywhere' },
+              ].map((item) => (
+                <div key={item.title} className="svc-bento-card">
+                  <div className="svc-bento-top">
+                    <div className="svc-trust-icon">
+                      <Check size={14} />
+                    </div>
+                    <strong>{item.title}</strong>
+                  </div>
+                  <span>{item.detail}</span>
+                </div>
+              ))}
+            </Reveal>
+          </div>
         </div>
       </section>
 

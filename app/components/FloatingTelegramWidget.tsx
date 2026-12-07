@@ -52,7 +52,7 @@ export default function FloatingTelegramWidget() {
               <a
                 href={`tel:${site.tutoring.phone1}`}
                 className="chat-btn"
-                style={{ background: '#f59e0b', color: '#0f172a', fontWeight: 700 }}
+                style={{ background: '#1d4ed8', color: '#ffffff', fontWeight: 700 }}
               >
                 <Phone size={16} /> Call Tutoring Hotline ({site.tutoring.phone1Display})
               </a>
@@ -72,7 +72,7 @@ export default function FloatingTelegramWidget() {
                 rel="noopener noreferrer"
                 className="chat-btn secondary-chat-btn"
               >
-                <ExternalLink size={16} /> Scholarship Bootcamp 2026
+                <ExternalLink size={16} /> Scholarship Bootcamp 2027
               </a>
             </div>
           </div>

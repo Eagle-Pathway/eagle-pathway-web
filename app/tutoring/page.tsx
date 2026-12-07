@@ -249,43 +249,70 @@ export default function TutoringPage() {
       />
 
       {/* Hero Section */}
-      <section className="tutoring-hero" style={{ padding: '4rem 0 3.5rem', background: 'linear-gradient(180deg, rgba(26, 43, 95, 0.03) 0%, var(--bg) 100%)' }}>
+      <section className="svc-hero">
         <div className="container">
-          <div style={{ maxWidth: '860px', margin: '0 auto', textAlign: 'center' }}>
-            <Reveal>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(232, 146, 10, 0.12)', border: '1px solid rgba(232, 146, 10, 0.3)', padding: '0.4rem 1.1rem', borderRadius: '999px', marginBottom: '1.25rem' }}>
-                <Star size={16} className="text-orange" fill="currentColor" />
-                <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--orange)' }}>
-                  #1 Vetted Private Tutoring Agency in Addis Ababa & Online Worldwide · የአስጠኚ አገልግሎት
+          <div className="svc-hero-grid">
+            <Reveal className="svc-hero-copy">
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(232, 146, 10, 0.12)', border: '1px solid rgba(232, 146, 10, 0.3)', padding: '0.38rem 1rem', borderRadius: '999px', marginBottom: '1rem' }}>
+                <Star size={15} className="text-orange" fill="currentColor" />
+                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--orange)' }}>
+                  #1 Vetted Private Tutoring · የአስጠኚ አገልግሎት
                 </span>
+              </div>
+
+              <h1>Exceptional 1-on-1 Tutoring Services in Ethiopia &amp; Worldwide</h1>
+
+              <p>
+                Get matched with vetted, high-performing home tutors in Addis Ababa and online tutors worldwide. From KG–12 school subjects and Ethiopian National Exams to Cambridge IGCSE and SAT/IELTS prep — guaranteed tutor matching in under 48 hours.
+              </p>
+
+              {/* Trust Badges Grid */}
+              <div className="svc-hero-bento" style={{ marginTop: '0.5rem' }}>
+                <div className="svc-bento-card" style={{ padding: '0.95rem 1.15rem' }}>
+                  <div className="svc-bento-top" style={{ marginBottom: 0 }}>
+                    <ShieldCheck size={18} style={{ color: '#16a34a', flexShrink: 0 }} />
+                    <strong style={{ fontSize: '0.94rem' }}>100% Background Checked</strong>
+                  </div>
+                </div>
+                <div className="svc-bento-card" style={{ padding: '0.95rem 1.15rem' }}>
+                  <div className="svc-bento-top" style={{ marginBottom: 0 }}>
+                    <Zap size={18} style={{ color: '#f59e0b', flexShrink: 0 }} />
+                    <strong style={{ fontSize: '0.94rem' }}>Fast 48-Hour Matching</strong>
+                  </div>
+                </div>
+                <div className="svc-bento-card" style={{ padding: '0.95rem 1.15rem' }}>
+                  <div className="svc-bento-top" style={{ marginBottom: 0 }}>
+                    <LineChart size={18} style={{ color: '#2563eb', flexShrink: 0 }} />
+                    <strong style={{ fontSize: '0.94rem' }}>Weekly Progress Reports</strong>
+                  </div>
+                </div>
+                <div className="svc-bento-card" style={{ padding: '0.95rem 1.15rem' }}>
+                  <div className="svc-bento-top" style={{ marginBottom: 0 }}>
+                    <Globe2 size={18} style={{ color: '#ea580c', flexShrink: 0 }} />
+                    <strong style={{ fontSize: '0.94rem' }}>Addis &amp; Online Worldwide</strong>
+                  </div>
+                </div>
               </div>
             </Reveal>
 
-            <Reveal delay={30}>
-              <h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.4rem)', lineHeight: 1.15, fontWeight: 800, color: 'var(--navy)', marginBottom: '1.2rem' }}>
-                Exceptional 1-on-1 Tutoring Services in Ethiopia & Worldwide
-              </h1>
-            </Reveal>
-
-            <Reveal delay={60}>
-              <p style={{ fontSize: '1.15rem', color: 'var(--muted)', lineHeight: 1.6, marginBottom: '2rem' }}>
-                Get matched with vetted, high-performing home tutors in Addis Ababa and online tutors worldwide. From KG–12 school subjects and Ethiopian National Exams to Cambridge IGCSE and SAT/IELTS prep — guaranteed tutor matching in under 48 hours.
-              </p>
-            </Reveal>
-
-            {/* Direct Hotline Box */}
-            <Reveal delay={90}>
-              <div style={{ background: '#ffffff', border: '2px solid rgba(26, 43, 95, 0.1)', borderRadius: '20px', padding: '1.5rem', boxShadow: '0 12px 30px rgba(0,0,0,0.06)', display: 'inline-block', width: '100%', maxWidth: '720px', marginBottom: '2.5rem' }}>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--navy)', fontWeight: 700, fontSize: '1.05rem' }}>
-                    <Phone size={20} className="text-orange" />
-                    <span>Parents Hotline for Fast Matching:</span>
+            {/* Right Column: Direct Hotline Box */}
+            <Reveal delay={80}>
+              <div style={{ background: '#ffffff', border: '1.5px solid rgba(26, 43, 95, 0.12)', borderRadius: '24px', padding: '2.25rem', boxShadow: '0 18px 42px -12px rgba(26, 43, 95, 0.12)', width: '100%' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem', alignItems: 'flex-start' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', color: 'var(--navy)', fontWeight: 700, fontSize: '1.1rem' }}>
+                    <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(232, 146, 10, 0.12)', color: 'var(--orange)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                      <Phone size={19} />
+                    </div>
+                    <span>Parents Hotline for Fast Matching</span>
                   </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.85rem', width: '100%' }}>
+                  <p style={{ fontSize: '0.95rem', color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
+                    Call our tutoring coordinator directly or submit your request on our web portal to receive a matched specialist within 48 hours.
+                  </p>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', width: '100%' }}>
                     <a
                       href={`tel:${site.tutoring.phone1}`}
                       className="btn btn-primary btn-lg"
-                      style={{ maxWidth: '340px', width: '100%', justifyContent: 'center', fontSize: '1.02rem', fontWeight: 700 }}
+                      style={{ width: '100%', justifyContent: 'center' }}
                     >
                       <Phone size={18} /> Call {site.tutoring.phone1Display}
                     </a>
@@ -294,37 +321,15 @@ export default function TutoringPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-ghost btn-lg"
-                      style={{ maxWidth: '340px', width: '100%', justifyContent: 'center', fontSize: '1.02rem', fontWeight: 700, borderColor: 'var(--navy)', color: 'var(--navy)', background: '#fff' }}
+                      style={{ width: '100%', justifyContent: 'center', borderColor: 'var(--navy)', color: 'var(--navy)', background: '#fff' }}
                     >
                       Find a Tutor on Web App <ArrowRight size={18} />
                     </a>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.92rem', color: 'var(--muted)' }}>
-                    <Send size={15} style={{ color: '#0088cc' }} />
-                    <span>Or direct Telegram chat: <a href={site.tutoring.telegram} target="_blank" rel="noopener noreferrer" style={{ color: '#0088cc', fontWeight: 700, textDecoration: 'underline' }}>{site.tutoring.handle}</a></span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.92rem', color: 'var(--muted)', paddingTop: '0.35rem', borderTop: '1px solid var(--line)', width: '100%' }}>
+                    <Send size={15} style={{ color: '#0088cc', flexShrink: 0 }} />
+                    <span>Direct Telegram chat: <a href={site.tutoring.telegram} target="_blank" rel="noopener noreferrer" style={{ color: '#0088cc', fontWeight: 700, textDecoration: 'underline' }}>{site.tutoring.handle}</a></span>
                   </div>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Trust Badges */}
-            <Reveal delay={120}>
-              <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '1.5rem', fontSize: '0.95rem', color: 'var(--body)' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <ShieldCheck size={18} style={{ color: '#16a34a' }} />
-                  <strong>100% Background Checked</strong>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <Zap size={18} style={{ color: '#f59e0b' }} />
-                  <strong>Fast 48-Hour Matching</strong>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <LineChart size={18} style={{ color: '#2563eb' }} />
-                  <strong>Weekly Progress Reports</strong>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                  <Globe2 size={18} style={{ color: '#ea580c' }} />
-                  <strong>Addis Ababa & Online Worldwide</strong>
                 </div>
               </div>
             </Reveal>
@@ -333,14 +338,14 @@ export default function TutoringPage() {
       </section>
 
       {/* Amharic Local Feature Card */}
-      <section style={{ padding: '1.5rem 0 3rem' }}>
+      <section style={{ padding: '2.5rem 0 4.5rem' }}>
         <div className="container">
           <Reveal>
             <div
               style={{
-                background: 'linear-gradient(135deg, rgba(26, 43, 95, 0.03) 0%, rgba(232, 146, 10, 0.04) 50%, #ffffff 100%)',
-                borderRadius: '24px',
-                padding: '2.5rem 2.25rem',
+                background: 'linear-gradient(135deg, rgba(26, 43, 95, 0.03) 0%, rgba(37, 99, 235, 0.04) 50%, #ffffff 100%)',
+                borderRadius: '28px',
+                padding: 'clamp(2.25rem, 4.5vw, 3.25rem) clamp(1.75rem, 4vw, 3rem)',
                 border: '1.5px solid rgba(26, 43, 95, 0.08)',
                 boxShadow: '0 12px 35px -8px rgba(26, 43, 95, 0.07)',
                 position: 'relative',
@@ -357,7 +362,7 @@ export default function TutoringPage() {
                   width: '320px',
                   height: '320px',
                   borderRadius: '50%',
-                  background: 'radial-gradient(circle, rgba(232, 146, 10, 0.08) 0%, transparent 70%)',
+                  background: 'radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%)',
                   pointerEvents: 'none',
                 }}
               />
@@ -381,20 +386,20 @@ export default function TutoringPage() {
                     gap: '2rem',
                   }}
                 >
-                  <div style={{ flex: '1 1 500px', maxWidth: '750px' }}>
+                  <div style={{ flex: '1 1 520px', maxWidth: '820px' }}>
                     <div
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '0.45rem',
-                        background: 'rgba(234, 88, 12, 0.1)',
-                        border: '1px solid rgba(234, 88, 12, 0.25)',
+                        background: 'rgba(37, 99, 235, 0.08)',
+                        border: '1px solid rgba(37, 99, 235, 0.2)',
                         padding: '0.35rem 0.95rem',
                         borderRadius: '999px',
                         marginBottom: '1rem',
                         fontSize: '0.84rem',
                         fontWeight: 700,
-                        color: 'var(--orange)',
+                        color: '#1d4ed8',
                       }}
                     >
                       <Sparkles size={15} />
@@ -442,7 +447,6 @@ export default function TutoringPage() {
                         justifyContent: 'center',
                         fontSize: '1rem',
                         fontWeight: 700,
-                        boxShadow: '0 8px 20px -4px rgba(234, 88, 12, 0.4)',
                         width: '100%',
                         padding: '0.95rem 1.4rem',
                       }}
@@ -541,12 +545,12 @@ export default function TutoringPage() {
           <Reveal className="section-head text-center">
             <span className="eyebrow">Our Tutoring Programs</span>
             <h2>Tailored Instruction for Every Academic Level</h2>
-            <p style={{ maxWidth: '650px', margin: '0 auto', color: 'var(--muted)' }}>
+            <p style={{ maxWidth: '780px', margin: '1rem auto 0', color: 'var(--muted)' }}>
               From strengthening foundational concepts to dominating competitive entrance exams in Ethiopia and abroad.
             </p>
           </Reveal>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.75rem', marginTop: '2.5rem' }}>
+          <div className="grid-2" style={{ marginTop: '3rem' }}>
             {programs.map((p, idx) => {
               const IconComponent = p.icon;
               return (
@@ -554,8 +558,8 @@ export default function TutoringPage() {
                   <div
                     style={{
                       background: '#ffffff',
-                      borderRadius: '20px',
-                      padding: '2rem',
+                      borderRadius: '22px',
+                      padding: '2.4rem',
                       border: p.popular ? '2px solid var(--orange)' : '1px solid var(--line)',
                       boxShadow: p.popular ? '0 12px 30px rgba(232, 146, 10, 0.12)' : 'var(--shadow-sm)',
                       display: 'flex',
@@ -648,12 +652,12 @@ export default function TutoringPage() {
           <Reveal className="section-head text-center">
             <span className="eyebrow">Seamless Process</span>
             <h2>How It Works for Parents & Students</h2>
-            <p style={{ maxWidth: '600px', margin: '0 auto', color: 'var(--muted)' }}>
+            <p style={{ maxWidth: '760px', margin: '1rem auto 0', color: 'var(--muted)' }}>
               Getting your child the right academic support is quick, transparent, and hassle-free.
             </p>
           </Reveal>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem', marginTop: '2.5rem' }}>
+          <div className="grid-4" style={{ marginTop: '3rem' }}>
             {[
               {
                 step: '01',
@@ -677,7 +681,7 @@ export default function TutoringPage() {
               },
             ].map((s, idx) => (
               <Reveal key={idx} delay={idx * 60}>
-                <div style={{ background: '#ffffff', borderRadius: '18px', padding: '1.75rem', border: '1px solid var(--line)', height: '100%' }}>
+                <div style={{ background: '#ffffff', borderRadius: '20px', padding: '2.25rem', border: '1px solid var(--line)', height: '100%' }}>
                   <span style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--orange)', opacity: 0.8, display: 'block', marginBottom: '0.75rem', fontFamily: 'var(--font-display)' }}>
                     {s.step}
                   </span>
@@ -693,21 +697,21 @@ export default function TutoringPage() {
       {/* Service Locations in Addis Ababa & Worldwide */}
       <section className="section bg-soft">
         <div className="container">
-          <div style={{ background: '#ffffff', borderRadius: '24px', padding: '3rem 2rem', border: '1px solid var(--line)', textAlign: 'center' }}>
+          <div style={{ background: '#ffffff', borderRadius: '28px', padding: 'clamp(2.5rem, 5vw, 4rem) clamp(1.75rem, 4vw, 3rem)', border: '1px solid var(--line)', textAlign: 'center' }}>
             <Reveal>
               <span className="eyebrow" style={{ background: 'rgba(26, 43, 95, 0.08)', color: 'var(--navy)' }}>
                 Coverage Across Addis Ababa & Online Worldwide
               </span>
-              <h2 style={{ marginTop: '0.75rem', marginBottom: '0.75rem' }}>
+              <h2 style={{ marginTop: '0.75rem', marginBottom: '0.85rem' }}>
                 Home Tutoring in Addis Ababa & 1-on-1 Online Anywhere
               </h2>
-              <p style={{ maxWidth: '680px', margin: '0 auto 2rem', color: 'var(--muted)' }}>
+              <p style={{ maxWidth: '800px', margin: '0 auto 2.25rem', color: 'var(--muted)', lineHeight: 1.7 }}>
                 Our tutors travel directly to your home across all major districts in Addis Ababa, or connect via live interactive 1-on-1 virtual classrooms for students across Ethiopia and abroad in any country worldwide.
               </p>
             </Reveal>
 
             <Reveal delay={60}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem', maxWidth: '850px', margin: '0 auto' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.85rem', maxWidth: '1040px', margin: '0 auto' }}>
                 {neighborhoods.map((n, idx) => (
                   <span
                     key={idx}
@@ -739,7 +743,7 @@ export default function TutoringPage() {
           <Reveal className="section-head text-center">
             <span className="eyebrow">Frequently Asked Questions</span>
             <h2>Everything You Need to Know About Our Tutoring</h2>
-            <p style={{ maxWidth: '600px', margin: '0 auto', color: 'var(--muted)' }}>
+            <p style={{ maxWidth: '760px', margin: '1rem auto 0', color: 'var(--muted)' }}>
               Answers to the most common questions from parents and students in Ethiopia and abroad.
             </p>
           </Reveal>
@@ -763,7 +767,7 @@ export default function TutoringPage() {
                 href={`tel:${site.tutoring.phone1}`}
                 className="btn btn-primary btn-lg"
               >
-                📞 Call {site.tutoring.phone1Display}
+                <Phone size={18} /> Call {site.tutoring.phone1Display}
               </a>
               <a
                 href="https://web.eaglespathway.com"

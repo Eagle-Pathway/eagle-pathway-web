@@ -59,13 +59,64 @@ export default function ContactPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
       />
-      <section className="page-head" style={{ paddingBottom: '3rem' }}>
+      <section className="svc-hero">
         <div className="container">
-          <span className="eyebrow">Get in touch</span>
-          <h1>Contact Us</h1>
-          <p>
-            Have a question or need more information? We&apos;re here to help you on your global education journey.
-          </p>
+          <div className="svc-hero-grid">
+            <div className="svc-hero-copy">
+              <span className="eyebrow">Get in touch</span>
+              <h1>Contact Us</h1>
+              <p>
+                Have a question about scholarships, university admissions, or private tutoring? Reach our advisory and tutoring teams directly or visit our Addis Ababa office.
+              </p>
+              <div className="svc-hero-ctas">
+                <a href={`tel:${site.phoneEth}`} className="btn btn-primary btn-lg">
+                  <Phone size={18} /> Call {site.phoneEthDisplay}
+                </a>
+                <a href={site.socials.telegram} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-lg">
+                  <Send size={18} /> Message on Telegram
+                </a>
+              </div>
+            </div>
+
+            <div className="svc-hero-bento">
+              <div className="svc-bento-card">
+                <div className="svc-bento-top">
+                  <div className="svc-trust-icon">
+                    <Mail size={14} />
+                  </div>
+                  <strong>Email Support</strong>
+                </div>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </div>
+              <div className="svc-bento-card">
+                <div className="svc-bento-top">
+                  <div className="svc-trust-icon">
+                    <Phone size={14} />
+                  </div>
+                  <strong>Ethiopia Hotline</strong>
+                </div>
+                <a href={`tel:${site.phoneEth}`}>{site.phoneEthDisplay}</a>
+              </div>
+              <div className="svc-bento-card">
+                <div className="svc-bento-top">
+                  <div className="svc-trust-icon">
+                    <Phone size={14} />
+                  </div>
+                  <strong>International Line</strong>
+                </div>
+                <a href={`tel:${site.phoneIntl}`}>{site.phoneIntlDisplay}</a>
+              </div>
+              <div className="svc-bento-card">
+                <div className="svc-bento-top">
+                  <div className="svc-trust-icon">
+                    <MapPin size={14} />
+                  </div>
+                  <strong>Addis Ababa Office</strong>
+                </div>
+                <span>City Square Mall, 7th Floor, Office No. 702</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
