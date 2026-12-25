@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, UploadCloud, X } from 'lucide-react';
+import { Check, CheckCircle2, UploadCloud, X } from 'lucide-react';
 
 type ApplicationData = {
   fullName: string;
@@ -374,8 +374,11 @@ export default function ApplicationForm() {
               <p><strong>Contact:</strong> {data.contactUsername || '—'} ({data.contactMethod || '—'})</p>
             </div>
 
-            <div style={{ background: 'var(--orange-light)', border: '1px solid var(--orange)', padding: '1.25rem', borderRadius: 'var(--radius)', marginBottom: '2rem', fontSize: '0.95rem', color: 'var(--navy)' }}>
-              🎉 <strong>Your first consultation is completely free.</strong> After we receive your form, our team will reach out within 24 hours to schedule your session.
+            <div style={{ background: 'var(--orange-light)', border: '1px solid var(--orange)', padding: '1.25rem', borderRadius: 'var(--radius)', marginBottom: '2rem', fontSize: '0.95rem', color: 'var(--navy)', display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
+              <CheckCircle2 size={18} style={{ flexShrink: 0, marginTop: '0.15rem', color: 'var(--orange)' }} />
+              <span>
+                <strong>Your first consultation is completely free.</strong> After we receive your form, our team will reach out within 24 hours to schedule your session.
+              </span>
             </div>
 
             <label style={{ display: 'flex', gap: '0.8rem', alignItems: 'flex-start', cursor: 'pointer' }}>

@@ -1,6 +1,6 @@
 'use client';
 
-import { Send } from 'lucide-react';
+import { GraduationCap, Mail, MessageCircle, Send } from 'lucide-react';
 import { site } from '@/app/content/site';
 
 interface AnnouncementTickerProps {
@@ -21,13 +21,15 @@ export default function AnnouncementTicker({ className = '' }: AnnouncementTicke
           {units.map((_, i) => (
             <div key={i} className="announcement-ticker-item">
               <span className="announcement-ticker-msg">
-                <strong className="announcement-ticker-strong">🎓 2027 Intake:</strong>{' '}
+                <strong className="announcement-ticker-strong" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                  <GraduationCap size={13} className="inline-icon" /> 2027 Intake:
+                </strong>{' '}
                 <span>We are accepting applicants for March 2027 and September 2027 intake to China, Italy and Germany — Contact us:</span>{' '}
                 <a
                   href={`mailto:${site.email}`}
                   className="announcement-ticker-link"
                 >
-                  ✉️ {site.email}
+                  <Mail size={13} className="inline-icon" /> {site.email}
                 </a>
                 <span className="announcement-ticker-comma">,</span>
                 <a
@@ -36,7 +38,7 @@ export default function AnnouncementTicker({ className = '' }: AnnouncementTicke
                   rel="noopener noreferrer"
                   className="announcement-ticker-link"
                 >
-                  💬 +49 152 158 28900 (WhatsApp)
+                  <MessageCircle size={13} className="inline-icon" /> +49 152 158 28900 (WhatsApp)
                 </a>
               </span>
 

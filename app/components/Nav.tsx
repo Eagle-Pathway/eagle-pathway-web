@@ -1,165 +1,191 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { X, ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, Menu, Phone, Send, X } from 'lucide-react';
 import { nav, site } from '@/app/content/site';
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const headerRef = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    setOpen(false);
+  }, [pathname]);
 
-  // Close menu when clicking outside
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent | TouchEvent) => {
-      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-    if (open) {
-      document.addEventListener('mousedown', handleClickOutside);
-      document.addEventListener('touchstart', handleClickOutside);
-    }
+    document.body.style.overflow = open ? 'hidden' : '';
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('touchstart', handleClickOutside);
+      document.body.style.overflow = '';
     };
   }, [open]);
 
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname?.startsWith(href);
+  };
+
   return (
-    <header ref={headerRef} className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-      <div className="container nav-inner relative flex items-center justify-between">
-        <Link href="/" className="brand" aria-label={site.name}>
-          <Image
-            src="/brand/logo-light-no-global.svg"
-            alt="Eagle Pathway"
-            width={110}
-            height={48}
-            className="brand-logo"
-            priority
-            unoptimized
-          />
-        </Link>
+    <>
+      <header className="border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+        <div className="mx-auto flex h-[68px] max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="group flex shrink-0 items-center">
+            <Image
+              src="/brand/logo-light-no-global.svg"
+              alt="Eagle Pathway"
+              width={116}
+              height={46}
+              className="h-8 w-auto object-contain transition-opacity group-hover:opacity-80"
+              priority
+              unoptimized
+            />
+          </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="nav-links" aria-label="Main Navigation">
-          {nav.map((item) => {
-            const active = pathname === item.href;
-            const isExternal = item.href.startsWith('http') || item.href === '/apply-with-us';
-            const isApply = item.label === 'Apply with Us';
-            const applyClass = isApply ? 'nav-link-apply' : '';
-            return isExternal ? (
-              <a
-                key={item.href}
-                href="https://forms.gle/NL2oB6mHHUscnZo9A"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`nav-link ${applyClass}`}
-              >
-                <span>{item.label}</span>
-              </a>
-            ) : (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`nav-link ${applyClass} ${active ? 'active' : ''}`}
-              >
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Desktop CTA */}
-        <div className="nav-ctas">
-          <a
-            href="https://forms.gle/Fpcrq4bimki647M16"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary nav-cta-btn"
-          >
-            <span>Book Package to 2027 Intake</span>
-            <ArrowRight size={17} className="nav-cta-arrow transition-transform group-hover:translate-x-1" />
-          </a>
-        </div>
-
-        {/* Mobile Hamburger Toggle Button */}
-        <button
-          onClick={() => setOpen((prev) => !prev)}
-          className="nav-toggle"
-          aria-label="Toggle Navigation"
-          aria-expanded={open}
-        >
-          {open ? (
-            <X size={26} className="text-orange-600" />
-          ) : (
-            <div className="flex flex-col gap-1.5 w-6 h-5 justify-center items-center">
-              <span className="w-6 h-0.5 bg-slate-900 rounded-full" />
-              <span className="w-6 h-0.5 bg-slate-900 rounded-full" />
-              <span className="w-6 h-0.5 bg-slate-900 rounded-full" />
-            </div>
-          )}
-        </button>
-      </div>
-
-      {/* Slide-Down Mobile Menu Dropdown & Backdrop */}
-      {open && (
-        <>
-          <div
-            className="fixed inset-0 top-[var(--nav-h)] bg-slate-950/20 backdrop-blur-[2px] z-[99998]"
-            onClick={() => setOpen(false)}
-          />
-          <div className="mobile-menu animate-in relative z-[99999]">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
             {nav.map((item) => {
-              const isExternal = item.href.startsWith('http') || item.href === '/apply-with-us';
-              const active = pathname === item.href;
-              const isApply = item.label === 'Apply with Us';
-              const applyClass = isApply ? 'mobile-nav-apply' : '';
-              return isExternal ? (
-                <a
-                  key={item.href}
-                  href="https://forms.gle/NL2oB6mHHUscnZo9A"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setOpen(false)}
-                  className={applyClass}
+              const active = !item.external && isActive(item.href);
+
+              const content = (
+                <span
+                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13.5px] tracking-[-0.01em] transition-all ${
+                    active
+                      ? 'bg-[#EEF4FF] font-semibold text-[#1A2B5F] ring-1 ring-[#1D4ED8]/20'
+                      : 'font-medium text-slate-600 hover:bg-slate-100/80 hover:text-[#0B1535]'
+                  }`}
                 >
                   <span>{item.label}</span>
+                  {item.external && <ArrowUpRight className="h-3 w-3 text-[#E8920A]" />}
+                </span>
+              );
+
+              return item.external ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {content}
                 </a>
               ) : (
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={`${active ? 'active' : ''} ${applyClass}`.trim()}
+                  aria-current={active ? 'page' : undefined}
                 >
-                  <span>{item.label}</span>
+                  {content}
                 </Link>
               );
             })}
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-2.5">
             <a
               href="https://forms.gle/Fpcrq4bimki647M16"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-              className="btn btn-primary flex items-center justify-center gap-2 py-3.5 text-base font-bold"
+              className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0F1D45] to-[#1D4ED8] px-4 py-2 text-[13px] font-semibold tracking-[-0.01em] text-white shadow-sm transition-all hover:brightness-110 active:translate-y-px sm:inline-flex"
             >
-              <span>Book Package to 2027 Intake</span>
-              <ArrowRight size={17} />
+              <span>Book 2027 Intake</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#FBBF24]" />
             </a>
+
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-label="Toggle navigation menu"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0B1535] lg:hidden"
+            >
+              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
           </div>
-        </>
-      )}
-    </header>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-x-0 top-[68px] bottom-0 z-40 overflow-y-auto border-t border-slate-200 bg-white p-5 lg:hidden"
+          >
+            <div className="mx-auto flex max-w-lg flex-col divide-y divide-slate-200/80 rounded-2xl border border-slate-200 bg-white">
+              {nav.map((item, idx) => {
+                const active = !item.external && isActive(item.href);
+                const row = (
+                  <div
+                    className={`flex items-center justify-between px-4 py-3.5 ${
+                      active ? 'bg-[#EEF4FF] font-semibold text-[#1A2B5F]' : 'text-slate-600'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono text-[11px] text-[#E8920A]">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="text-[15px]">{item.label}</span>
+                    </div>
+                    {item.external && <ArrowUpRight className="h-4 w-4 text-[#E8920A]" />}
+                  </div>
+                );
+
+                return item.external ? (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpen(false)}
+                  >
+                    {row}
+                  </a>
+                ) : (
+                  <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+                    {row}
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div className="mx-auto mt-4 grid max-w-lg gap-2.5">
+              <a
+                href="https://forms.gle/Fpcrq4bimki647M16"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0F1D45] to-[#1D4ED8] px-5 py-3 text-sm font-semibold text-white"
+              >
+                <span>Book 2027 Intake Package</span>
+                <ArrowUpRight className="h-4 w-4 text-[#FBBF24]" />
+              </a>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <a
+                  href={`tel:${site.tutoring.phone1}`}
+                  className="flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-medium text-[#0B1535]"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                  <span>{site.tutoring.phone1Display}</span>
+                </a>
+                <a
+                  href={site.tutoring.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-medium text-[#0B1535]"
+                >
+                  <Send className="h-3.5 w-3.5 text-[#E8920A]" />
+                  <span>Tutoring TG</span>
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

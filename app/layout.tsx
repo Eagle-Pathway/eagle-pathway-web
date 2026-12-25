@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter, Sora } from 'next/font/google';
+import { Inter, Sora, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
@@ -15,6 +15,12 @@ const inter = Inter({
 const sora = Sora({
   subsets: ['latin'],
   variable: '--font-display',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
   display: 'swap',
 });
 
@@ -118,7 +124,6 @@ const jsonLd = [
 ];
 
 import TopAnnouncementBar from './components/TopAnnouncementBar';
-import AnnouncementTicker from './components/AnnouncementTicker';
 import FloatingTelegramWidget from './components/FloatingTelegramWidget';
 import AnalyticsAndAds from './components/AnalyticsAndAds';
 
@@ -126,19 +131,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable}`}>
-      <body>
+    <html lang="en" className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable} antialiased`}>
+      <body className="bg-white text-[#111111] selection:bg-[#1a2b5f] selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <AnalyticsAndAds />
-        <div className="sticky-header-wrapper">
-          <AnnouncementTicker />
+        <div className="sticky top-0 z-50">
           <TopAnnouncementBar />
           <Nav />
         </div>
-        <main className="main-content-offset">{children}</main>
+        <main className="relative flex min-h-screen flex-col">{children}</main>
         <Footer />
         <FloatingTelegramWidget />
       </body>

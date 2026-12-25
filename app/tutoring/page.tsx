@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import {
   Phone,
   Send,
@@ -10,17 +9,13 @@ import {
   BookOpen,
   Award,
   Languages,
-  Clock,
   MapPin,
-  Star,
-  Users,
-  Check,
-  Sparkles,
-  ArrowRight,
+  BookOpenCheck,
+  ArrowUpRight,
   Globe2,
 } from 'lucide-react';
-import Reveal from '../components/Reveal';
 import FAQ from '../components/services/FAQ';
+import AmbientVideoLayer from '../components/AmbientVideoLayer';
 import { site } from '../content/site';
 
 export const metadata: Metadata = {
@@ -53,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Top Tutoring Services in Ethiopia & Addis Ababa | Eagle Pathway',
     description:
-      'Expert 1-on-1 private home tutoring in Addis Ababa and online tutoring worldwide for Ethiopian and international students. Background-checked tutors for KG–12, SAT, IELTS, and National Exams.',
+      'Expert 1-on-1 private home tutoring in Addis Ababa and online tutoring worldwide for Ethiopian and international students.',
     url: `${site.url}/tutoring`,
     type: 'website',
     images: [{ url: '/og.png?v=2', width: 1200, height: 630, alt: 'Eagle Pathway Tutoring' }],
@@ -72,32 +67,32 @@ export default function TutoringPage() {
     {
       question: 'Where can I find private or online tutoring in Ethiopia and abroad?',
       answer:
-        'You can find verified private and online tutors through Eagle Pathway. We operate across all sub-cities in Addis Ababa (Bole, CMC, Sarbet, Kazanchis, Old Airport, Ayat, etc.) for in-person home tutoring, as well as providing live interactive 1-on-1 online tutoring for Ethiopian students across regional Ethiopia and abroad in any country worldwide (USA, Canada, UK, Europe, Middle East, etc.).',
+        'You can find verified private and online tutors through Eagle Pathway. We operate across all sub-cities in Addis Ababa (Bole, CMC, Sarbet, Kazanchis, Old Airport, Ayat, etc.) for in-person home tutoring, and provide live interactive 1-on-1 online tutoring for Ethiopian students across regional Ethiopia and abroad in any country worldwide (USA, Canada, UK, Europe, Middle East, Australia, etc.).',
     },
     {
       question: 'How much do tutoring services cost in Addis Ababa and online?',
       answer:
-        'Tutoring rates depend on the student grade level (KG–8, Grade 9–12, or International/SAT/IELTS test prep), the number of sessions per week, and whether sessions are in-person home tutoring or online. Contact our hotline at +251 985 705 712 for a fast, customized quote with zero hidden fees.',
+        'Rates depend on grade level (KG–8, Grade 9–12, or International/SAT/IELTS test prep), weekly session frequency, and whether sessions are in-person or online. Call our hotline at +251 985 705 712 for a transparent quote.',
     },
     {
       question: 'How fast can you match a tutor with my child?',
       answer:
-        'We typically match students with a verified, background-checked tutor within 24 to 48 hours after assessing your child’s grade level, subject requirements, curriculum (National, Cambridge, American, IB), and learning schedule.',
+        'We typically match students with a verified, background-checked tutor within 24 to 48 hours after assessing grade level, subjects, curriculum (National, Cambridge, American, IB), and schedule.',
     },
     {
       question: 'What curriculums and subjects do Eagle Pathway tutors cover?',
       answer:
-        'Our vetted tutors cover the Ethiopian National Curriculum (KG–12, Grade 6, 8, and 12 national exams), Cambridge / IGCSE / A-Levels, American Curriculum, International Baccalaureate (IB), plus specialized test preparation including Digital SAT, IELTS Academic/General, TOEFL, and Duolingo.',
+        'Our vetted tutors cover the Ethiopian National Curriculum (KG–12, Grade 6, 8, and 12 national exams), Cambridge / IGCSE / A-Levels, American Curriculum, International Baccalaureate (IB), plus Digital SAT, IELTS, TOEFL, and Duolingo.',
     },
     {
       question: 'How are Eagle Pathway tutors vetted and selected?',
       answer:
-        'All tutors undergo rigorous screening: academic verification (graduates and top students from premier universities such as AAU, ASTU, and international programs), subject proficiency testing, background checks, and pedagogy training to ensure patient, motivating, and safe learning environments.',
+        'Tutors undergo academic verification (graduates and top performers from premier universities), subject testing, background checks, and pedagogy screening.',
     },
     {
       question: 'Do parents receive regular progress updates?',
       answer:
-        'Yes. Parents receive weekly progress reports detailing covered curriculum chapters, homework completion, mock test scores, and areas of improvement, ensuring complete transparency and peace of mind.',
+        'Yes. Parents receive weekly updates detailing covered chapters, homework completion, quiz progress, and focus areas.',
     },
   ];
 
@@ -129,27 +124,13 @@ export default function TutoringPage() {
         longitude: 38.7613,
       },
       areaServed: [
-        {
-          '@type': 'City',
-          name: 'Addis Ababa',
-        },
-        {
-          '@type': 'Country',
-          name: 'Ethiopia',
-        },
+        { '@type': 'City', name: 'Addis Ababa' },
+        { '@type': 'Country', name: 'Ethiopia' },
       ],
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',
-          dayOfWeek: [
-            'Monday',
-            'Tuesday',
-            'Wednesday',
-            'Thursday',
-            'Friday',
-            'Saturday',
-            'Sunday',
-          ],
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
           opens: '08:00',
           closes: '20:00',
         },
@@ -166,64 +147,69 @@ export default function TutoringPage() {
       mainEntity: tutoringFaqs.map((faq) => ({
         '@type': 'Question',
         name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
       })),
     },
   ];
 
   const programs = [
     {
+      idx: '01',
       title: 'KG & Primary School Tutoring',
       badge: 'KG – Grade 8',
       icon: BookOpen,
-      desc: 'Foundational reading, writing, arithmetic, and homework support designed to build rock-solid confidence early on.',
+      accent: 'cobalt',
+      desc: 'Foundational reading, writing, arithmetic, and homework support designed to build lasting confidence early on.',
       points: [
         'Math, English, Science & Amharic foundation',
-        'Homework guidance & daily study habit formation',
-        'Patient, engaging, and caring certified tutors',
+        'Homework guidance & daily study habits',
+        'Patient, engaging, verified tutors',
         'Grade 6 & Grade 8 Ministry Exam preparation',
       ],
       popular: false,
     },
     {
+      idx: '02',
       title: 'High School & National Exams (9–12)',
       badge: 'Grade 9 – 12',
       icon: Award,
-      desc: 'Intensive subject mastery in STEM and Social Sciences to score top results in school and Grade 12 National Exams.',
+      accent: 'amber',
+      desc: 'Intensive subject mastery in STEM and Social Sciences to excel in school and Grade 12 National Exams.',
       points: [
         'Advanced Mathematics & Calculus',
         'Physics, Chemistry & Biology problem solving',
-        'Grade 12 Ethiopian University Entrance Exam prep',
-        'Regular chapter quizzes & past-exam analytics',
+        'Ethiopian University Entrance Exam prep',
+        'Chapter quizzes & past-exam analytics',
       ],
       popular: true,
     },
     {
+      idx: '03',
       title: 'International Curricula (Cambridge & IB)',
-      badge: 'IGCSE / AS / A-Levels / AP',
-      icon: Sparkles,
-      desc: 'Specialized tutors trained in international standards for students in private & international schools in Ethiopia and abroad.',
+      badge: 'IGCSE / A-Levels / AP',
+      icon: BookOpenCheck,
+      accent: 'emerald',
+      desc: 'Specialized tutors trained in international standards for students in international schools in Ethiopia and abroad.',
       points: [
         'Cambridge IGCSE & A-Levels mastery',
         'American Curriculum & AP Courses',
         'International Baccalaureate (IB) support',
-        'Past paper drills with official marking schemes',
+        'Past paper drills with official mark schemes',
       ],
       popular: false,
     },
     {
+      idx: '04',
       title: 'SAT, IELTS & English Test Prep',
       badge: 'High-Stakes Exams',
       icon: Languages,
-      desc: 'Strategic preparation with diagnostics, proven tactics, and mock tests to achieve scholarship-winning benchmark scores.',
+      accent: 'sapphire',
+      desc: 'Structured diagnostics, proven tactics, and mock exams for scholarship-qualifying test scores.',
       points: [
         'Digital SAT (Math + Reading & Writing)',
         'IELTS Academic & General (Target Band 7.5+)',
         'TOEFL iBT & Duolingo English Test',
-        'One-on-one timing drills and essay critiques',
+        'Timing drills and essay critiques',
       ],
       popular: false,
     },
@@ -238,7 +224,14 @@ export default function TutoringPage() {
     'Summit & Signal',
     'Piazza & Arat Kilo',
     'Lebu & Jomo',
-    'Online Worldwide (USA, Canada, Europe, Middle East & Africa)',
+    'Online Worldwide (USA, Canada, UK, Europe, Middle East & Australia)',
+  ];
+
+  const trustPillars = [
+    { icon: ShieldCheck, label: 'Background Checked', sub: 'Academic & ID vetted', color: 'text-[#1D4ED8] bg-[#EFF6FF]' },
+    { icon: Zap, label: '48-Hour Match', sub: 'Fast specialist assignment', color: 'text-[#D97706] bg-[#FFFBEB]' },
+    { icon: LineChart, label: 'Weekly Reports', sub: 'Structured parent updates', color: 'text-[#059669] bg-[#ECFDF5]' },
+    { icon: Globe2, label: 'Worldwide Online', sub: 'Ethiopia & global diaspora', color: 'text-[#0B1535] bg-[#EEF2FF]' },
   ];
 
   return (
@@ -248,538 +241,339 @@ export default function TutoringPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Hero Section */}
-      <section className="svc-hero">
-        <div className="container">
-          <div className="svc-hero-grid">
-            <Reveal className="svc-hero-copy">
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(232, 146, 10, 0.12)', border: '1px solid rgba(232, 146, 10, 0.3)', padding: '0.38rem 1rem', borderRadius: '999px', marginBottom: '1rem' }}>
-                <Star size={15} className="text-orange" fill="currentColor" />
-                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--orange)' }}>
-                  #1 Vetted Private Tutoring · የአስጠኚ አገልግሎት
-                </span>
-              </div>
+      {/* Soft Atmospheric Mesh Hero */}
+      <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC] pt-14 pb-16 lg:pt-20 lg:pb-20">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 -left-20 h-96 w-96 rounded-full bg-[#1D4ED8]/15 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-12 right-0 h-80 w-80 rounded-full bg-[#F59E0B]/16 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-24 left-1/2 h-80 w-96 -translate-x-1/2 rounded-full bg-[#059669]/12 blur-3xl"
+        />
+        <div aria-hidden className="bg-dot-field pointer-events-none absolute inset-0 opacity-55" />
 
-              <h1>Exceptional 1-on-1 Tutoring Services in Ethiopia &amp; Worldwide</h1>
+        <div className="relative mx-auto flex max-w-[1380px] flex-col items-center px-4 text-center sm:px-6 lg:px-8">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#1D4ED8]/20 bg-white/90 px-4 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#0B1535] uppercase shadow-xs backdrop-blur-sm">
+            <span className="h-2 w-2 rounded-full bg-[#059669]" />
+            Vetted Private Tutoring · የአስጠኚ አገልግሎት
+          </span>
 
-              <p>
-                Get matched with vetted, high-performing home tutors in Addis Ababa and online tutors worldwide. From KG–12 school subjects and Ethiopian National Exams to Cambridge IGCSE and SAT/IELTS prep — guaranteed tutor matching in under 48 hours.
-              </p>
+          <h1 className="mt-6 max-w-4xl text-[clamp(2.4rem,5.4vw,4.35rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#0B1535]">
+            1-on-1 tutoring in Addis Ababa &amp;{' '}
+            <span className="bg-gradient-to-r from-[#1D4ED8] via-[#0B1535] to-[#059669] bg-clip-text text-transparent">
+              online worldwide.
+            </span>
+          </h1>
 
-              {/* Trust Badges Grid */}
-              <div className="svc-hero-bento" style={{ marginTop: '0.5rem' }}>
-                <div className="svc-bento-card" style={{ padding: '0.95rem 1.15rem' }}>
-                  <div className="svc-bento-top" style={{ marginBottom: 0 }}>
-                    <ShieldCheck size={18} style={{ color: '#16a34a', flexShrink: 0 }} />
-                    <strong style={{ fontSize: '0.94rem' }}>100% Background Checked</strong>
-                  </div>
-                </div>
-                <div className="svc-bento-card" style={{ padding: '0.95rem 1.15rem' }}>
-                  <div className="svc-bento-top" style={{ marginBottom: 0 }}>
-                    <Zap size={18} style={{ color: '#f59e0b', flexShrink: 0 }} />
-                    <strong style={{ fontSize: '0.94rem' }}>Fast 48-Hour Matching</strong>
-                  </div>
-                </div>
-                <div className="svc-bento-card" style={{ padding: '0.95rem 1.15rem' }}>
-                  <div className="svc-bento-top" style={{ marginBottom: 0 }}>
-                    <LineChart size={18} style={{ color: '#2563eb', flexShrink: 0 }} />
-                    <strong style={{ fontSize: '0.94rem' }}>Weekly Progress Reports</strong>
-                  </div>
-                </div>
-                <div className="svc-bento-card" style={{ padding: '0.95rem 1.15rem' }}>
-                  <div className="svc-bento-top" style={{ marginBottom: 0 }}>
-                    <Globe2 size={18} style={{ color: '#ea580c', flexShrink: 0 }} />
-                    <strong style={{ fontSize: '0.94rem' }}>Addis &amp; Online Worldwide</strong>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg">
+            Matched within 48 hours with verified home tutors across Addis Ababa sub-cities or live interactive online specialists for Ethiopian students across Ethiopia and abroad in any country worldwide.
+          </p>
 
-            {/* Right Column: Direct Hotline Box */}
-            <Reveal delay={80}>
-              <div style={{ background: '#ffffff', border: '1.5px solid rgba(26, 43, 95, 0.12)', borderRadius: '24px', padding: '2.25rem', boxShadow: '0 18px 42px -12px rgba(26, 43, 95, 0.12)', width: '100%' }}>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem', alignItems: 'flex-start' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', color: 'var(--navy)', fontWeight: 700, fontSize: '1.1rem' }}>
-                    <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(232, 146, 10, 0.12)', color: 'var(--orange)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                      <Phone size={19} />
-                    </div>
-                    <span>Parents Hotline for Fast Matching</span>
-                  </div>
-                  <p style={{ fontSize: '0.95rem', color: 'var(--muted)', margin: 0, lineHeight: 1.6 }}>
-                    Call our tutoring coordinator directly or submit your request on our web portal to receive a matched specialist within 48 hours.
-                  </p>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', width: '100%' }}>
-                    <a
-                      href={`tel:${site.tutoring.phone1}`}
-                      className="btn btn-primary btn-lg"
-                      style={{ width: '100%', justifyContent: 'center' }}
-                    >
-                      <Phone size={18} /> Call {site.tutoring.phone1Display}
-                    </a>
-                    <a
-                      href="https://web.eaglespathway.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-ghost btn-lg"
-                      style={{ width: '100%', justifyContent: 'center', borderColor: 'var(--navy)', color: 'var(--navy)', background: '#fff' }}
-                    >
-                      Find a Tutor on Web App <ArrowRight size={18} />
-                    </a>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.92rem', color: 'var(--muted)', paddingTop: '0.35rem', borderTop: '1px solid var(--line)', width: '100%' }}>
-                    <Send size={15} style={{ color: '#0088cc', flexShrink: 0 }} />
-                    <span>Direct Telegram chat: <a href={site.tutoring.telegram} target="_blank" rel="noopener noreferrer" style={{ color: '#0088cc', fontWeight: 700, textDecoration: 'underline' }}>{site.tutoring.handle}</a></span>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Amharic Local Feature Card */}
-      <section style={{ padding: '2.5rem 0 4.5rem' }}>
-        <div className="container">
-          <Reveal>
-            <div
-              style={{
-                background: 'linear-gradient(135deg, rgba(26, 43, 95, 0.03) 0%, rgba(37, 99, 235, 0.04) 50%, #ffffff 100%)',
-                borderRadius: '28px',
-                padding: 'clamp(2.25rem, 4.5vw, 3.25rem) clamp(1.75rem, 4vw, 3rem)',
-                border: '1.5px solid rgba(26, 43, 95, 0.08)',
-                boxShadow: '0 12px 35px -8px rgba(26, 43, 95, 0.07)',
-                position: 'relative',
-                overflow: 'hidden',
-              }}
+          {/* AGENTS.md Rule 3 & 5: Tutoring uses ONLY Tutoring Hotline & Tutoring Telegram */}
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <a
+              href={`tel:${site.tutoring.phone1}`}
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#0B1535] px-6 text-sm font-semibold text-white shadow-lg shadow-[#0B1535]/15 transition-all hover:bg-[#1D4ED8]"
             >
-              {/* Subtle ambient accent glow */}
-              <div
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  top: '-30%',
-                  right: '-10%',
-                  width: '320px',
-                  height: '320px',
-                  borderRadius: '50%',
-                  background: 'radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, transparent 70%)',
-                  pointerEvents: 'none',
-                }}
-              />
+              <Phone className="h-4 w-4 text-[#F59E0B]" />
+              <span>Call {site.tutoring.phone1Display}</span>
+            </a>
+            <a
+              href={site.tutoring.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-[#CBD5E1] bg-white/90 px-6 text-sm font-semibold text-[#0B1535] backdrop-blur-sm transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+            >
+              <Send className="h-4 w-4 text-[#F59E0B]" />
+              <span>{site.tutoring.handle}</span>
+            </a>
+            <a
+              href={site.portal}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-[#1D4ED8] hover:underline"
+            >
+              <span>Web App</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
 
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '1.75rem',
-                  position: 'relative',
-                  zIndex: 1,
-                }}
-              >
-                {/* Top Content Row */}
-                <div
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '2rem',
-                  }}
-                >
-                  <div style={{ flex: '1 1 520px', maxWidth: '820px' }}>
-                    <div
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.45rem',
-                        background: 'rgba(37, 99, 235, 0.08)',
-                        border: '1px solid rgba(37, 99, 235, 0.2)',
-                        padding: '0.35rem 0.95rem',
-                        borderRadius: '999px',
-                        marginBottom: '1rem',
-                        fontSize: '0.84rem',
-                        fontWeight: 700,
-                        color: '#1d4ed8',
-                      }}
-                    >
-                      <Sparkles size={15} />
-                      <span>ፈጣን አስጠኚ ማገናኛ · አዲስ አበባ እና ኦንላይን በዓለም ዙሪያ</span>
-                    </div>
-
-                    <h2
-                      style={{
-                        color: 'var(--navy)',
-                        fontSize: 'clamp(1.5rem, 3.2vw, 2.15rem)',
-                        fontWeight: 800,
-                        lineHeight: 1.25,
-                        marginBottom: '0.85rem',
-                      }}
-                    >
-                      የታመኑ እና ብቁ የቤት አስጠኚዎች ይፈልጋሉ?
-                    </h2>
-
-                    <p
-                      style={{
-                        color: 'var(--body)',
-                        fontSize: '1.02rem',
-                        lineHeight: 1.65,
-                        margin: 0,
-                      }}
-                    >
-                      ከኬጂ እስከ 12ኛ ክፍል፣ ብሔራዊ ፈተናዎች፣ ካምብሪጅ (IGCSE/A-Levels) እና SAT/IELTS በአዲስ አበባ ባሉበት ቦታ ድረስ እንዲሁም በየትኛውም የዓለም ክፍል በኦንላይን ብቁ አስጠኚዎችን በ48 ሰዓት ውስጥ እናቀርባለን።
-                    </p>
-                  </div>
-
-                  {/* Action Buttons Box */}
-                  <div
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.85rem',
-                      minWidth: '270px',
-                      flex: '1 1 270px',
-                    }}
-                  >
-                    <a
-                      href={`tel:${site.tutoring.phone1}`}
-                      className="btn btn-primary btn-lg"
-                      style={{
-                        justifyContent: 'center',
-                        fontSize: '1rem',
-                        fontWeight: 700,
-                        width: '100%',
-                        padding: '0.95rem 1.4rem',
-                      }}
-                    >
-                      <Phone size={18} /> ደውለው ያስመዝግቡ
-                    </a>
-                    <a
-                      href={site.tutoring.telegram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn-ghost btn-lg"
-                      style={{
-                        justifyContent: 'center',
-                        fontSize: '0.98rem',
-                        fontWeight: 700,
-                        borderColor: 'rgba(2, 132, 199, 0.3)',
-                        color: '#0284c7',
-                        background: 'rgba(2, 132, 199, 0.06)',
-                        width: '100%',
-                        padding: '0.95rem 1.4rem',
-                      }}
-                    >
-                      <Send size={18} /> በቴሌግራም ያናግሩን
-                    </a>
-                  </div>
-                </div>
-
-                {/* Bottom Trust Chips */}
-                <div
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    gap: '0.75rem',
-                    paddingTop: '1.25rem',
-                    borderTop: '1px solid var(--line)',
-                    fontSize: '0.88rem',
-                    color: 'var(--navy)',
-                    fontWeight: 600,
-                  }}
-                >
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.45rem',
-                      background: '#f0fdf4',
-                      border: '1px solid #bbf7d0',
-                      padding: '0.35rem 0.85rem',
-                      borderRadius: '999px',
-                      color: '#15803d',
-                    }}
-                  >
-                    <CheckCircle2 size={15} />
-                    <span>በአዲስ አበባ የቤት አስጠኚዎች (In-Person)</span>
-                  </div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.45rem',
-                      background: '#f0fdf4',
-                      border: '1px solid #bbf7d0',
-                      padding: '0.35rem 0.85rem',
-                      borderRadius: '999px',
-                      color: '#15803d',
-                    }}
-                  >
-                    <CheckCircle2 size={15} />
-                    <span>ኦንላይን በዓለም ዙሪያ (Online Worldwide)</span>
-                  </div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.45rem',
-                      background: '#f0fdf4',
-                      border: '1px solid #bbf7d0',
-                      padding: '0.35rem 0.85rem',
-                      borderRadius: '999px',
-                      color: '#15803d',
-                    }}
-                  >
-                    <CheckCircle2 size={15} />
-                    <span>በ48 ሰዓት ውስጥ ፈጣን ምደባ (48h Match)</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Programs Grid */}
-      <section className="section bg-soft">
-        <div className="container">
-          <Reveal className="section-head text-center">
-            <span className="eyebrow">Our Tutoring Programs</span>
-            <h2>Tailored Instruction for Every Academic Level</h2>
-            <p style={{ maxWidth: '780px', margin: '1rem auto 0', color: 'var(--muted)' }}>
-              From strengthening foundational concepts to dominating competitive entrance exams in Ethiopia and abroad.
-            </p>
-          </Reveal>
-
-          <div className="grid-2" style={{ marginTop: '3rem' }}>
-            {programs.map((p, idx) => {
-              const IconComponent = p.icon;
+          <div className="mt-12 grid w-full max-w-5xl grid-cols-2 divide-x divide-y divide-[#E2E8F0] overflow-hidden rounded-2xl border border-[#1D4ED8]/15 bg-white/90 text-left shadow-sm backdrop-blur-md md:grid-cols-4 md:divide-y-0">
+            {trustPillars.map((item) => {
+              const IconComp = item.icon;
               return (
-                <Reveal key={idx} delay={idx * 60}>
-                  <div
-                    style={{
-                      background: '#ffffff',
-                      borderRadius: '22px',
-                      padding: '2.4rem',
-                      border: p.popular ? '2px solid var(--orange)' : '1px solid var(--line)',
-                      boxShadow: p.popular ? '0 12px 30px rgba(232, 146, 10, 0.12)' : 'var(--shadow-sm)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      height: '100%',
-                      position: 'relative',
-                    }}
-                  >
-                    {p.popular && (
-                      <span
-                        style={{
-                          position: 'absolute',
-                          top: '-12px',
-                          right: '20px',
-                          background: 'var(--orange)',
-                          color: '#fff',
-                          fontSize: '0.75rem',
-                          fontWeight: 800,
-                          padding: '0.2rem 0.75rem',
-                          borderRadius: '999px',
-                          textTransform: 'uppercase',
-                        }}
-                      >
-                        Most Popular
-                      </span>
-                    )}
-
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-                      <div
-                        style={{
-                          width: '50px',
-                          height: '50px',
-                          borderRadius: '12px',
-                          background: 'rgba(26, 43, 95, 0.05)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          color: 'var(--navy)',
-                        }}
-                      >
-                        <IconComponent size={26} />
-                      </div>
-                      <span
-                        style={{
-                          fontSize: '0.78rem',
-                          fontWeight: 700,
-                          padding: '0.3rem 0.75rem',
-                          borderRadius: '999px',
-                          background: 'var(--bg-soft)',
-                          color: 'var(--navy)',
-                          border: '1px solid var(--line)',
-                        }}
-                      >
-                        {p.badge}
-                      </span>
-                    </div>
-
-                    <h3 style={{ fontSize: '1.25rem', color: 'var(--navy)', marginBottom: '0.6rem' }}>{p.title}</h3>
-                    <p style={{ color: 'var(--muted)', fontSize: '0.92rem', lineHeight: 1.55, marginBottom: '1.5rem' }}>{p.desc}</p>
-
-                    <div style={{ marginTop: 'auto', marginBottom: '1.5rem' }}>
-                      <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                        {p.points.map((pt, pidx) => (
-                          <li key={pidx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', fontSize: '0.88rem', color: 'var(--body)' }}>
-                            <CheckCircle2 size={16} className="text-orange" style={{ flexShrink: 0, marginTop: '2px' }} />
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <a
-                      href="#"
-                      className={`btn ${p.popular ? 'btn-primary' : 'btn-ghost'} btn-full`}
-                      style={{ justifyContent: 'center' }}
-                    >
-                      Book This Program <ArrowRight size={15} style={{ marginLeft: '6px' }} />
-                    </a>
+                <div key={item.label} className="p-5">
+                  <div className={`inline-flex h-8 w-8 items-center justify-center rounded-lg ${item.color}`}>
+                    <IconComp className="h-4 w-4" />
                   </div>
-                </Reveal>
+                  <div className="mt-2.5 text-sm font-bold text-[#0B1535]">{item.label}</div>
+                  <div className="text-xs text-[#64748B]">{item.sub}</div>
+                </div>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* How Eagle Pathway Tutoring Works */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head text-center">
-            <span className="eyebrow">Seamless Process</span>
-            <h2>How It Works for Parents & Students</h2>
-            <p style={{ maxWidth: '760px', margin: '1rem auto 0', color: 'var(--muted)' }}>
-              Getting your child the right academic support is quick, transparent, and hassle-free.
-            </p>
-          </Reveal>
+      {/* Bilingual Amharic Feature Strip */}
+      <section className="bg-white py-12">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-3xl border border-[#1D4ED8]/25 bg-[#0B1535] p-6 text-white shadow-xl sm:p-9">
+            <AmbientVideoLayer opacityClass="opacity-40" />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -top-20 -right-12 h-64 w-64 rounded-full bg-[#1D4ED8]/30 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-64 rounded-full bg-[#F59E0B]/18 blur-3xl"
+            />
 
-          <div className="grid-4" style={{ marginTop: '3rem' }}>
+            <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+              <div className="max-w-2xl">
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-[#F59E0B] uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+                  ፈጣን አስጠኚ ማገናኛ · አዲስ አበባ እና ኦንላይን በዓለም ዙሪያ
+                </span>
+                <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+                  የታመኑ እና ብቁ የቤት አስጠኚዎች ይፈልጋሉ?
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  ከኬጂ እስከ 12ኛ ክፍል፣ ብሔራዊ ፈተናዎች፣ ካምብሪጅ (IGCSE/A-Levels) እና SAT/IELTS በአዲስ አበባ ባሉበት ቦታ ድረስ እንዲሁም በየትኛውም የዓለም ክፍል በኦንላይን ብቁ አስጠኚዎችን በ48 ሰዓት ውስጥ እናቀርባለን።
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={`tel:${site.tutoring.phone1}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0B1535] shadow-md transition-all hover:bg-[#F59E0B]"
+                >
+                  <Phone className="h-4 w-4 text-[#1D4ED8]" />
+                  <span>ደውለው ያስመዝግቡ</span>
+                </a>
+                <a
+                  href={site.tutoring.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#F59E0B] hover:bg-white/20"
+                >
+                  <Send className="h-4 w-4 text-[#F59E0B]" />
+                  <span>በቴሌግራም ያናግሩን</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Programs Grid (2x2 balanced) */}
+      <section className="border-y border-[#E2E8F0] bg-[#F8FAFC] py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#1D4ED8]/20 bg-[#EFF6FF] px-3.5 py-1 font-mono text-[11px] font-semibold text-[#1D4ED8] uppercase">
+              Tutoring Programs
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0B1535] sm:text-4xl">
+              Tailored instruction for every grade and syllabus.
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {programs.map((p) => {
+              const IconComponent = p.icon;
+              const topBar =
+                p.accent === 'amber'
+                  ? 'bg-[#F59E0B]'
+                  : p.accent === 'emerald'
+                    ? 'bg-[#059669]'
+                    : p.accent === 'sapphire'
+                      ? 'bg-[#0B1535]'
+                      : 'bg-[#1D4ED8]';
+              const iconBox =
+                p.accent === 'amber'
+                  ? 'bg-[#FFFBEB] text-[#D97706] border-[#F59E0B]/25'
+                  : p.accent === 'emerald'
+                    ? 'bg-[#ECFDF5] text-[#059669] border-[#059669]/20'
+                    : p.accent === 'sapphire'
+                      ? 'bg-[#EEF2FF] text-[#0B1535] border-[#0B1535]/20'
+                      : 'bg-[#EFF6FF] text-[#1D4ED8] border-[#1D4ED8]/20';
+
+              return (
+                <div
+                  key={p.title}
+                  className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${
+                    p.popular
+                      ? 'border-[#F59E0B] shadow-[0_14px_34px_-18px_rgba(245,158,11,0.35)]'
+                      : 'border-[#E2E8F0] hover:border-[#1D4ED8]/35'
+                  }`}
+                >
+                  <div className={`absolute inset-x-0 top-0 h-1 ${topBar}`} />
+                  <div>
+                    <div className="flex items-center justify-between pt-1">
+                      <div className={`flex h-11 w-11 items-center justify-center rounded-xl border ${iconBox}`}>
+                        <IconComponent className="h-5 w-5" />
+                      </div>
+                      <div className="flex items-center gap-2">
+                        {p.popular && (
+                          <span className="rounded-full bg-[#F59E0B] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#0B1535] uppercase">
+                            Most Popular
+                          </span>
+                        )}
+                        <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#475569]">
+                          {p.badge}
+                        </span>
+                      </div>
+                    </div>
+
+                    <h3 className="mt-5 text-xl font-bold text-[#0B1535]">{p.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#475569]">{p.desc}</p>
+
+                    <ul className="mt-5 space-y-2 border-t border-[#E2E8F0] pt-4">
+                      {p.points.map((pt) => (
+                        <li key={pt} className="flex items-start gap-2 text-xs text-[#334155] sm:text-sm">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* AGENTS.md Rule 3: Never attach Scholarship Google Form to Tutoring buttons */}
+                  <div className="mt-6 flex flex-wrap gap-2.5 border-t border-[#E2E8F0] pt-4">
+                    <a
+                      href={`tel:${site.tutoring.phone1}`}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0B1535] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-[#F59E0B]" />
+                      <span>Call to Book</span>
+                    </a>
+                    <a
+                      href={site.tutoring.telegram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-xs font-semibold text-[#0B1535] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+                    >
+                      <Send className="h-3.5 w-3.5 text-[#F59E0B]" />
+                      <span>Telegram Inquiry</span>
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/30 bg-[#FFFBEB] px-3.5 py-1 font-mono text-[11px] font-semibold text-[#B45309] uppercase">
+              Matching Workflow
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0B1535] sm:text-4xl">
+              From inquiry to matched specialist in 48 hours.
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 step: '01',
                 title: 'Request & Assessment',
-                desc: 'Call us or submit your child’s grade, subject needs, and home/online preference.',
+                desc: 'Call or message us with your grade level, subjects, and home or online preference.',
+                bar: 'bg-[#1D4ED8]',
+                num: 'text-[#1D4ED8]',
               },
               {
                 step: '02',
-                title: '48-Hour Tutor Match',
-                desc: 'We match your student with a background-checked subject specialist tailored to their learning style.',
+                title: '48-Hour Match',
+                desc: 'We select a background-checked specialist suited to your curriculum and learning pace.',
+                bar: 'bg-[#F59E0B]',
+                num: 'text-[#D97706]',
               },
               {
                 step: '03',
                 title: 'Structured Sessions',
-                desc: 'In-person home sessions in Addis Ababa or interactive online classes worldwide with diagnostic reviews.',
+                desc: 'In-person lessons across Addis Ababa or live interactive online sessions worldwide.',
+                bar: 'bg-[#059669]',
+                num: 'text-[#059669]',
               },
               {
                 step: '04',
-                title: 'Weekly Parent Updates',
-                desc: 'Track grades, homework completion, exam milestones, and noticeable academic growth.',
+                title: 'Weekly Reports',
+                desc: 'Regular parent updates on attendance, mock scores, and next milestones.',
+                bar: 'bg-[#0B1535]',
+                num: 'text-[#0B1535]',
               },
-            ].map((s, idx) => (
-              <Reveal key={idx} delay={idx * 60}>
-                <div style={{ background: '#ffffff', borderRadius: '20px', padding: '2.25rem', border: '1px solid var(--line)', height: '100%' }}>
-                  <span style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--orange)', opacity: 0.8, display: 'block', marginBottom: '0.75rem', fontFamily: 'var(--font-display)' }}>
-                    {s.step}
-                  </span>
-                  <h3 style={{ fontSize: '1.15rem', color: 'var(--navy)', marginBottom: '0.5rem' }}>{s.title}</h3>
-                  <p style={{ color: 'var(--muted)', fontSize: '0.9rem', lineHeight: 1.55, margin: 0 }}>{s.desc}</p>
-                </div>
-              </Reveal>
+            ].map((s) => (
+              <div
+                key={s.step}
+                className="relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 transition-all hover:-translate-y-1 hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md"
+              >
+                <div className={`absolute inset-x-0 top-0 h-1 ${s.bar}`} />
+                <span className={`font-mono text-sm font-bold ${s.num}`}>{s.step}</span>
+                <h3 className="mt-4 text-lg font-bold text-[#0B1535]">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#475569]">{s.desc}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Service Locations in Addis Ababa & Worldwide */}
-      <section className="section bg-soft">
-        <div className="container">
-          <div style={{ background: '#ffffff', borderRadius: '28px', padding: 'clamp(2.5rem, 5vw, 4rem) clamp(1.75rem, 4vw, 3rem)', border: '1px solid var(--line)', textAlign: 'center' }}>
-            <Reveal>
-              <span className="eyebrow" style={{ background: 'rgba(26, 43, 95, 0.08)', color: 'var(--navy)' }}>
-                Coverage Across Addis Ababa & Online Worldwide
-              </span>
-              <h2 style={{ marginTop: '0.75rem', marginBottom: '0.85rem' }}>
-                Home Tutoring in Addis Ababa & 1-on-1 Online Anywhere
-              </h2>
-              <p style={{ maxWidth: '800px', margin: '0 auto 2.25rem', color: 'var(--muted)', lineHeight: 1.7 }}>
-                Our tutors travel directly to your home across all major districts in Addis Ababa, or connect via live interactive 1-on-1 virtual classrooms for students across Ethiopia and abroad in any country worldwide.
-              </p>
-            </Reveal>
-
-            <Reveal delay={60}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.85rem', maxWidth: '1040px', margin: '0 auto' }}>
-                {neighborhoods.map((n, idx) => (
+      {/* Coverage */}
+      <section className="border-y border-[#E2E8F0] bg-[#F8FAFC] py-16">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl border border-[#1D4ED8]/15 bg-white p-8 text-center shadow-sm sm:p-10">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#059669]/25 bg-[#ECFDF5] px-3.5 py-1 font-mono text-[11px] font-semibold text-[#059669] uppercase">
+              Geographic Coverage
+            </span>
+            <h2 className="mt-4 text-2xl font-bold text-[#0B1535] sm:text-3xl">
+              In-Person in Addis Ababa &amp; Online Across Every Country
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm text-[#475569] sm:text-base">
+              Our tutors visit homes across Addis Ababa sub-cities or teach Ethiopian students live online anywhere worldwide.
+            </p>
+            <div className="mx-auto mt-7 flex max-w-4xl flex-wrap justify-center gap-2.5">
+              {neighborhoods.map((n, i) => {
+                const isOnline = i === neighborhoods.length - 1;
+                return (
                   <span
-                    key={idx}
-                    style={{
-                      background: 'var(--bg-soft)',
-                      border: '1px solid var(--line)',
-                      padding: '0.5rem 1.1rem',
-                      borderRadius: '999px',
-                      fontSize: '0.92rem',
-                      fontWeight: 600,
-                      color: 'var(--navy)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.4rem',
-                    }}
+                    key={n}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold ${
+                      isOnline
+                        ? 'border-[#059669]/30 bg-[#ECFDF5] text-[#047857]'
+                        : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#0B1535]'
+                    }`}
                   >
-                    <MapPin size={14} className="text-orange" /> {n}
+                    <MapPin
+                      className={`h-3.5 w-3.5 ${isOnline ? 'text-[#059669]' : 'text-[#F59E0B]'}`}
+                    />
+                    {n}
                   </span>
-                ))}
-              </div>
-            </Reveal>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ Section addressing Search Queries */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head text-center">
-            <span className="eyebrow">Frequently Asked Questions</span>
-            <h2>Everything You Need to Know About Our Tutoring</h2>
-            <p style={{ maxWidth: '760px', margin: '1rem auto 0', color: 'var(--muted)' }}>
-              Answers to the most common questions from parents and students in Ethiopia and abroad.
-            </p>
-          </Reveal>
-
-          <Reveal delay={60}>
-            <FAQ questions={tutoringFaqs} />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Bottom CTA Banner */}
-      <section className="section cta-section">
-        <div className="container">
-          <Reveal className="cta-box text-center">
-            <h2>Ready to Pair Your Child with a Top Tutor?</h2>
-            <p>
-              Call our Addis Ababa hotline or register online to start your first session within 48 hours.
-            </p>
-            <div className="hero-ctas justify-center" style={{ marginTop: '1.5rem' }}>
-              <a
-                href={`tel:${site.tutoring.phone1}`}
-                className="btn btn-primary btn-lg"
-              >
-                <Phone size={18} /> Call {site.tutoring.phone1Display}
-              </a>
-              <a
-                href="https://web.eaglespathway.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-ghost btn-lg"
-                style={{ background: '#fff' }}
-              >
-                Find a Tutor on Web App <ArrowRight size={16} />
-              </a>
-            </div>
-          </Reveal>
+      {/* FAQ */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#1D4ED8]/20 bg-[#EFF6FF] px-3.5 py-1 font-mono text-[11px] font-semibold text-[#1D4ED8] uppercase">
+              FAQ
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0B1535] sm:text-4xl">
+              Tutoring Questions Answered
+            </h2>
+          </div>
+          <FAQ questions={tutoringFaqs} />
         </div>
       </section>
     </>

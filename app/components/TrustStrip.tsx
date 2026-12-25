@@ -1,46 +1,52 @@
-import { CheckCircle2 } from 'lucide-react';
+import { CalendarCheck, Globe, ShieldCheck } from 'lucide-react';
 import { trustPoints } from '@/app/content/site';
+
+const pointThemes = [
+  {
+    icon: ShieldCheck,
+    card: 'border-[#DBEAFE] bg-[#F8FAFF]',
+    iconWrap: 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]',
+    dot: 'text-[#93C5FD]',
+  },
+  {
+    icon: Globe,
+    card: 'border-[#D1FAE5] bg-[#F6FEF9]',
+    iconWrap: 'border-[#A7F3D0] bg-[#ECFDF5] text-[#059669]',
+    dot: 'text-[#6EE7B7]',
+  },
+  {
+    icon: CalendarCheck,
+    card: 'border-[#FDE68A] bg-[#FFFDF7]',
+    iconWrap: 'border-[#FDE68A] bg-[#FEF3C7] text-[#D97706]',
+    dot: 'text-[#FCD34D]',
+  },
+];
 
 export default function TrustStrip() {
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '0.85rem',
-        marginTop: '1.75rem',
-      }}
-    >
-      {trustPoints.map((point) => (
-        <div
-          key={point.label}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.65rem',
-            fontSize: '0.92rem',
-            color: '#334155',
-          }}
-        >
+    <div className="mt-6 grid gap-3">
+      {trustPoints.map((point, idx) => {
+        const theme = pointThemes[idx % pointThemes.length];
+        const Icon = theme.icon;
+
+        return (
           <div
-            style={{
-              width: '20px',
-              height: '20px',
-              borderRadius: '50%',
-              background: '#e0f2fe',
-              color: '#0284c7',
-              display: 'grid',
-              placeItems: 'center',
-              flexShrink: 0,
-            }}
+            key={point.label}
+            className={`flex items-center gap-3.5 rounded-xl border px-4 py-3 text-sm shadow-2xs transition-colors ${theme.card}`}
           >
-            <CheckCircle2 size={13} style={{ color: '#0284c7' }} />
+            <span
+              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${theme.iconWrap}`}
+            >
+              <Icon className="h-4 w-4" />
+            </span>
+            <div>
+              <span className="font-semibold text-[#0B1535]">{point.label}</span>
+              <span className={`mx-2 font-bold ${theme.dot}`}>·</span>
+              <span className="text-[#475569]">{point.detail}</span>
+            </div>
           </div>
-          <span style={{ fontWeight: 700, color: 'var(--navy)' }}>{point.label}</span>
-          <span style={{ color: '#94a3b8' }}>·</span>
-          <span style={{ color: '#64748b' }}>{point.detail}</span>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

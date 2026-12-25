@@ -3,7 +3,7 @@ import {
   Target,
   FileText,
   CalendarCheck,
-  Sparkles,
+  Cpu,
   Smartphone,
   Mail,
   Phone,
@@ -33,7 +33,7 @@ const map: Record<string, LucideIcon> = {
   strategy: Target,
   documents: FileText,
   tracking: CalendarCheck,
-  ai: Sparkles,
+  ai: Cpu,
   mobile: Smartphone,
   mail: Mail,
   phone: Phone,
@@ -60,6 +60,6 @@ const map: Record<string, LucideIcon> = {
 };
 
 export default function Icon({ name, size = 22 }: { name: string; size?: number }) {
-  const Cmp = map[name] ?? Sparkles;
+  const Cmp = map[name] ?? Target;
   return <Cmp size={size} strokeWidth={2} />;
 }

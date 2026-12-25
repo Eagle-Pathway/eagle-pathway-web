@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Reveal from '../components/Reveal';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import Icon from '../components/Icon';
-import { ArrowRight, Check } from 'lucide-react';
+import AmbientVideoLayer from '../components/AmbientVideoLayer';
 import { stats, site } from '../content/site';
 
 export const metadata: Metadata = {
@@ -38,22 +38,22 @@ const coreValues = [
   {
     icon: 'globe',
     title: 'Accessibility',
-    description: 'We believe quality education should be within reach of every learner.',
+    description: 'Quality education and mentorship within reach of learners locally and abroad.',
   },
   {
     icon: 'bookmarked',
     title: 'Lifelong Learning',
-    description: 'We support growth that continues long after graduation.',
+    description: 'We support academic and professional growth long after graduation.',
   },
   {
     icon: 'plane',
     title: 'Global Citizenship',
-    description: 'We prepare students to thrive as responsible citizens of an interconnected world.',
+    description: 'Preparing students to thrive across leading institutions worldwide.',
   },
   {
     icon: 'tracking',
     title: 'Accountability',
-    description: 'We track clear weekly milestones so students and families always have complete visibility.',
+    description: 'Weekly milestones giving students and parents complete visibility.',
   },
 ];
 
@@ -62,8 +62,9 @@ const divisions = [
     number: '01',
     title: 'EaglePathway Learning',
     subtitle: 'Building Academic Excellence',
+    accent: 'cobalt',
     description:
-      'Supporting learners at every stage — from Early Childhood Education through Senior Secondary — with personalized tutoring, structured mentoring, and a powerful digital learning platform.',
+      'Supporting learners at every stage — from Early Childhood Education through Senior Secondary — with personalized tutoring, structured mentoring, and a connected learning platform.',
     items: [
       'One-to-one, small-group, and live online tutoring',
       'National examination preparation',
@@ -75,6 +76,7 @@ const divisions = [
     number: '02',
     title: 'EaglePathway Global',
     subtitle: 'Connecting Students with Global Opportunities',
+    accent: 'amber',
     description:
       'Preparing students to compete for and succeed in international opportunities — from university admissions to visa support and arrival orientation.',
     items: [
@@ -88,8 +90,9 @@ const divisions = [
     number: '03',
     title: 'EaglePathway Opportunities',
     subtitle: 'Discovering the Next Opportunity',
+    accent: 'emerald',
     description:
-      'Using intelligent technology to match every learner with scholarships, fellowships, internships, and programmes that fit their exact academic profile and goals.',
+      'Using intelligent matching to connect learners with scholarships, fellowships, internships, and programmes aligned with their profile and goals.',
     items: [
       'Scholarships, fellowships, and exchange programmes',
       'University admissions and summer schools',
@@ -104,271 +107,382 @@ const techFeatures = [
     icon: 'user',
     title: 'Lifelong Student Profile',
     description:
-      'Every learner creates one academic profile that evolves with them — from Kindergarten through university and beyond.',
+      'Every learner maintains one evolving academic record from primary school through international university placement.',
   },
   {
     icon: 'bot',
     title: 'AI Learning Assistant',
     description:
-      'Students can ask questions, receive explanations, generate quizzes, practise exams, improve essays, and summarise lessons on demand.',
+      'Ask questions, receive step-by-step explanations, generate quizzes, practice exams, and refine essays anytime.',
   },
   {
     icon: 'target',
     title: 'Opportunity Matching',
     description:
-      'An intelligent recommendation engine analyses each profile to surface the scholarships, programmes, and openings that fit best.',
+      'Structured recommendations highlighting scholarships, fellowships, and universities aligned with each student profile.',
   },
   {
     icon: 'barChart',
     title: 'Student Dashboard',
     description:
-      'Learners monitor progress, assignments, attendance, assessments, certificates, and achievements in one place.',
+      'Unified tracking of milestones, assignments, attendance, mock scores, and certificates.',
   },
 ];
 
 const impactGoals = [
   { value: '500K+', label: 'Learners to support', sub: 'Across all services by 2035' },
   { value: 'Nationwide', label: 'School partnerships', sub: 'Across Ethiopia' },
-  { value: 'East Africa', label: 'Regional expansion', sub: 'Scaling across the region' },
-  { value: '#1', label: 'AI-powered education platform', sub: 'In Africa' },
+  { value: 'Global', label: 'Diaspora reach', sub: 'Online tutoring everywhere' },
+  { value: '#1', label: 'AI-powered platform', sub: 'Built for African scholars' },
+];
+
+const statAccents = ['text-[#1D4ED8]', 'text-[#D97706]', 'text-[#059669]', 'text-[#0B1535]'];
+
+const valuePalettes = [
+  'bg-[#EFF6FF] text-[#1D4ED8] border-[#1D4ED8]/20',
+  'bg-[#FFFBEB] text-[#D97706] border-[#F59E0B]/25',
+  'bg-[#ECFDF5] text-[#059669] border-[#059669]/20',
+  'bg-[#EEF2FF] text-[#0B1535] border-[#0B1535]/20',
 ];
 
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="svc-hero">
-        <div className="container">
-          <div className="svc-hero-grid">
-            <Reveal className="svc-hero-copy">
-              <span className="eyebrow">About EaglePathway</span>
-              <h1>Empowering Every Learner.<br />Connecting Every Opportunity.</h1>
-              <p>
-                Africa&apos;s next-generation education technology and global mobility company — guiding
-                learners from the classroom to global success.
-              </p>
-              <div className="svc-hero-ctas">
-                <Link href="/services" className="btn btn-primary btn-lg">
-                  Explore Services <ArrowRight size={18} />
-                </Link>
-                <Link href="/contact" className="btn btn-ghost btn-lg">
-                  Contact Us
-                </Link>
-              </div>
-            </Reveal>
+      {/* Soft Atmospheric Mesh Hero */}
+      <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC] pt-14 pb-16 lg:pt-20 lg:pb-20">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#1D4ED8]/14 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-16 right-0 h-80 w-80 rounded-full bg-[#F59E0B]/16 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-24 left-1/2 h-80 w-96 -translate-x-1/2 rounded-full bg-[#059669]/12 blur-3xl"
+        />
+        <div aria-hidden className="bg-dot-field pointer-events-none absolute inset-0 opacity-55" />
 
-            <Reveal delay={80} className="svc-hero-bento">
+        <div className="relative mx-auto flex max-w-[1380px] flex-col items-center px-4 text-center sm:px-6 lg:px-8">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#1D4ED8]/20 bg-white/90 px-4 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#0B1535] uppercase shadow-xs backdrop-blur-sm">
+            <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
+            About EaglePathway · Est. 2019 · Addis Ababa
+          </span>
+
+          <h1 className="mt-6 max-w-4xl text-[clamp(2.4rem,5.4vw,4.35rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#0B1535]">
+            Empowering every learner.{' '}
+            <span className="bg-gradient-to-r from-[#1D4ED8] via-[#0B1535] to-[#059669] bg-clip-text text-transparent">
+              Connecting every opportunity.
+            </span>
+          </h1>
+
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg">
+            An education technology and global mobility company guiding Ethiopian and African students from local classrooms to international universities and scholarships.
+          </p>
+
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/services"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#0B1535] px-6 text-sm font-semibold text-white shadow-lg shadow-[#0B1535]/15 transition-all hover:bg-[#1D4ED8]"
+            >
+              <span>Explore Services</span>
+              <ArrowRight className="h-4 w-4 text-[#F59E0B]" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-[#CBD5E1] bg-white/90 px-6 text-sm font-semibold text-[#0B1535] backdrop-blur-sm transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+            >
+              <span>Contact Us</span>
+            </Link>
+          </div>
+
+          <div className="mt-12 grid w-full max-w-5xl grid-cols-2 divide-x divide-y divide-[#E2E8F0] overflow-hidden rounded-2xl border border-[#1D4ED8]/15 bg-white/90 text-left shadow-sm backdrop-blur-md md:grid-cols-4 md:divide-y-0">
+            {stats.map((s, idx) => (
+              <div key={s.label} className="p-5 sm:p-6">
+                <div className={`font-mono text-[10px] font-bold ${statAccents[idx % statAccents.length]}`}>
+                  0{idx + 1} / VERIFIED
+                </div>
+                <div className="mt-1.5 font-[family-name:var(--font-display)] text-2xl font-bold text-[#0B1535] tabular-nums sm:text-3xl">
+                  {s.value}
+                </div>
+                <div className="mt-1 text-xs font-semibold text-[#0B1535]">{s.label}</div>
+                <div className="text-[11px] text-[#64748B]">{s.detail}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Story + Vision / Mission / Purpose */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#1D4ED8]/20 bg-[#EFF6FF] px-3.5 py-1 font-mono text-[11px] font-semibold text-[#1D4ED8] uppercase">
+                Our Mission
+              </span>
+              <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0B1535]">
+                Talent is everywhere. Opportunity should be too.
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-[#475569] sm:text-base">
+                Every year, thousands of capable students fall short of their potential—not for lack of ability, but for lack of structured instruction, guidance, and clear global admissions data.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
+                We bring personalized tutoring, digital tracking technology, and international advisory together in a single ecosystem supporting learners locally and across the diaspora.
+              </p>
+            </div>
+
+            <div className="grid gap-4 lg:col-span-7 md:grid-cols-3">
               {[
-                { title: 'Founded in 2019', detail: 'Headquartered in Addis Ababa, serving students nationwide & abroad' },
-                { title: '3 Integrated Divisions', detail: 'Learning, Global Mobility & Opportunity Matching under one roof' },
-                { title: 'AI Learning Platform', detail: 'Web & Android portal tracking lessons, milestones & applications' },
-                { title: '4 Continents Reached', detail: 'Students placed in Canada, UK, USA, Germany, Italy & Asia' },
+                {
+                  idx: '01',
+                  label: 'Vision',
+                  bar: 'bg-[#1D4ED8]',
+                  badge: 'text-[#1D4ED8] bg-[#EFF6FF]',
+                  text: "To become Africa's trusted education technology and global opportunity platform enabling learners to compete globally.",
+                },
+                {
+                  idx: '02',
+                  label: 'Mission',
+                  bar: 'bg-[#F59E0B]',
+                  badge: 'text-[#D97706] bg-[#FFFBEB]',
+                  text: 'Empower learners through individualized tutoring, mentorship, and transparent international admissions support.',
+                },
+                {
+                  idx: '03',
+                  label: 'Purpose',
+                  bar: 'bg-[#059669]',
+                  badge: 'text-[#059669] bg-[#ECFDF5]',
+                  text: 'Ensure ambitious learners regardless of background have clear guidance toward world-class academic outcomes.',
+                },
               ].map((item) => (
-                <div key={item.title} className="svc-bento-card">
-                  <div className="svc-bento-top">
-                    <div className="svc-trust-icon">
-                      <Check size={14} />
-                    </div>
-                    <strong>{item.title}</strong>
+                <div
+                  key={item.label}
+                  className="relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8]/30 hover:bg-white hover:shadow-md"
+                >
+                  <div className={`absolute inset-x-0 top-0 h-1 ${item.bar}`} />
+                  <div className="flex items-center justify-between border-b border-[#E2E8F0] pt-1 pb-3">
+                    <span className="font-bold text-[#0B1535]">{item.label}</span>
+                    <span className={`rounded-full px-2 py-0.5 font-mono text-xs font-bold ${item.badge}`}>
+                      {item.idx}
+                    </span>
                   </div>
-                  <span>{item.detail}</span>
+                  <p className="mt-3 text-xs leading-relaxed text-[#475569] sm:text-sm">
+                    {item.text}
+                  </p>
                 </div>
               ))}
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Mission & Who We Are */}
-      <section className="section">
-        <div className="container">
-          <div className="split">
-            <Reveal>
-              <span className="eyebrow">Our Mission</span>
-              <h2 style={{ fontSize: 'clamp(1.9rem, 4vw, 2.6rem)' }}>
-                Talent is everywhere.<br />Opportunity should be too.
-              </h2>
-              <p style={{ marginTop: '1rem', fontSize: '1.05rem', color: 'var(--muted)' }}>
-                EaglePathway Education was founded on a simple conviction: every year, thousands of
-                talented students fall short of their potential — not because they lack ability, but
-                because they lack access to quality instruction, mentorship, and reliable information
-                about global opportunities.
-              </p>
-              <p style={{ marginTop: '1rem', color: 'var(--muted)' }}>
-                We integrate three things usually offered separately — personalized education,
-                intelligent technology, and global opportunity services — all within one connected
-                platform. A learner who joins us in primary school can remain within the same
-                ecosystem all the way through to international placement.
-              </p>
-            </Reveal>
-            <Reveal delay={120}>
-              <div className="stats-band stats-band-2">
-                {stats.map((s) => (
-                  <div className="stat" key={s.label}>
-                    <strong>{s.value}</strong>
-                    <span>{s.label}</span>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
+      {/* Three Integrated Divisions */}
+      <section className="border-y border-[#E2E8F0] bg-[#F8FAFC] py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/30 bg-[#FFFBEB] px-3.5 py-1 font-mono text-[11px] font-semibold text-[#B45309] uppercase">
+              Our Ecosystem
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0B1535] sm:text-4xl">
+              Three Integrated Divisions
+            </h2>
           </div>
-        </div>
-      </section>
 
-      {/* Vision, Mission, Purpose */}
-      <section className="section section-soft">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Why we exist</span>
-            <h2>Vision, Mission & Purpose</h2>
-          </Reveal>
-          <div className="grid-3">
-            {[
-              {
-                label: 'Vision',
-                text: "To become Africa's leading education technology and global opportunity platform, empowering millions of learners to achieve academic excellence and access world-class educational opportunities.",
-              },
-              {
-                label: 'Mission',
-                text: 'To empower learners through innovative education, personalized mentorship, technology-driven learning, and international opportunity services that enable every student to succeed academically and thrive globally.',
-              },
-              {
-                label: 'Purpose',
-                text: 'To ensure that every learner — regardless of background, geography, or income — has access to the guidance, education, and opportunities needed to build a successful future.',
-              },
-            ].map((item, i) => (
-              <Reveal key={item.label} delay={i * 70}>
-                <div className="card" style={{ borderTop: '3px solid var(--orange)', height: '100%' }}>
-                <span className="eyebrow" style={{ marginBottom: '0.75rem', display: 'block' }}>{item.label}</span>
-                <p style={{ color: 'var(--muted)', fontSize: '0.95rem', lineHeight: 1.7 }}>{item.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {divisions.map((div) => {
+              const barColor =
+                div.accent === 'cobalt'
+                  ? 'bg-[#1D4ED8]'
+                  : div.accent === 'amber'
+                    ? 'bg-[#F59E0B]'
+                    : 'bg-[#059669]';
+              const numBadge =
+                div.accent === 'cobalt'
+                  ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+                  : div.accent === 'amber'
+                    ? 'bg-[#FFFBEB] text-[#D97706]'
+                    : 'bg-[#ECFDF5] text-[#059669]';
 
-      {/* Three Divisions */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Our Ecosystem</span>
-            <h2>Three Integrated Divisions</h2>
-            <p>
-              EaglePathway is organised around three divisions that work as a single, connected
-              journey — from foundational learning to global placement.
-            </p>
-          </Reveal>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            {divisions.map((div, i) => (
-              <Reveal key={div.number} delay={i * 80}>
-                <div className="about-division">
-                  <div className="about-division-num">{div.number}</div>
-                  <div className="about-division-body">
-                    <div>
-                      <span className="eyebrow">{div.subtitle}</span>
-                      <h3 style={{ fontSize: '1.5rem', marginBottom: '0.75rem' }}>{div.title}</h3>
-                      <p style={{ color: 'var(--muted)', marginBottom: '1.25rem' }}>{div.description}</p>
+              return (
+                <div
+                  key={div.number}
+                  className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-[#1D4ED8]/35 hover:shadow-md"
+                >
+                  <div className={`absolute inset-x-0 top-0 h-1 ${barColor}`} />
+                  <div>
+                    <div className="flex items-center justify-between border-b border-[#E2E8F0] pt-1 pb-3">
+                      <span className="font-mono text-[11px] font-semibold text-[#64748B] uppercase">
+                        {div.subtitle}
+                      </span>
+                      <span className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-bold ${numBadge}`}>
+                        {div.number}
+                      </span>
                     </div>
-                    <ul className="about-division-list">
-                      {div.items.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
+                    <h3 className="mt-4 text-xl font-bold text-[#0B1535]">{div.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+                      {div.description}
+                    </p>
                   </div>
+
+                  <ul className="mt-6 space-y-2 border-t border-[#E2E8F0] pt-4">
+                    {div.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-xs text-[#334155]">
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#059669]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </Reveal>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Technology */}
-      <section className="section section-soft">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Platform</span>
-            <h2>Technology at the Core</h2>
-            <p>
-              Our mobile and web platform brings every service together around a single learner
-              identity — from first lesson to final placement.
-            </p>
-          </Reveal>
-          <div className="grid-2">
-            {techFeatures.map((feat, i) => (
-              <Reveal key={feat.title} className="card" delay={i * 70}>
-                <div style={{ marginBottom: '1rem', color: 'var(--navy)' }}>
-                  <Icon name={feat.icon} size={32} />
+      {/* Platform Technology */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#059669]/25 bg-[#ECFDF5] px-3.5 py-1 font-mono text-[11px] font-semibold text-[#059669] uppercase">
+              Platform
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0B1535] sm:text-4xl">
+              Technology at the Core
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {techFeatures.map((feat, idx) => (
+              <div
+                key={feat.title}
+                className="flex items-start gap-4 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 transition-all hover:border-[#1D4ED8]/35 hover:bg-white hover:shadow-md"
+              >
+                <div
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border ${
+                    valuePalettes[idx % valuePalettes.length]
+                  }`}
+                >
+                  <Icon name={feat.icon} size={22} />
                 </div>
-                <h3 style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>{feat.title}</h3>
-                <p style={{ color: 'var(--muted)', fontSize: '0.95rem' }}>{feat.description}</p>
-              </Reveal>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[10px] font-bold text-[#1D4ED8]">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="text-base font-bold text-[#0B1535]">{feat.title}</h3>
+                  </div>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                    {feat.description}
+                  </p>
+                </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Core Values */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">What we stand for</span>
-            <h2>Our Core Values</h2>
-          </Reveal>
-          <div className="grid-4">
+      <section className="border-y border-[#E2E8F0] bg-[#F8FAFC] py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#1D4ED8]/20 bg-[#EFF6FF] px-3.5 py-1 font-mono text-[11px] font-semibold text-[#1D4ED8] uppercase">
+              Principles
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0B1535] sm:text-4xl">
+              Our Core Values
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {coreValues.map((v, i) => (
-              <Reveal key={v.title} delay={i * 50}>
-                <div className="card" style={{ textAlign: 'center', height: '100%' }}>
-                <div style={{ marginBottom: '0.75rem', color: 'var(--navy)' }}>
-                  <Icon name={v.icon} size={32} />
+              <div
+                key={v.title}
+                className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#1D4ED8]/35 hover:shadow-md"
+              >
+                <div
+                  className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+                    valuePalettes[i % valuePalettes.length]
+                  }`}
+                >
+                  <Icon name={v.icon} size={18} />
                 </div>
-                <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>{v.title}</h3>
-                <p style={{ color: 'var(--muted)', fontSize: '0.88rem' }}>{v.description}</p>
-                </div>
-              </Reveal>
+                <h3 className="mt-4 text-base font-bold text-[#0B1535]">{v.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{v.description}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Horizon 2035 */}
-      <section className="section section-soft">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Horizon 2035</span>
-            <h2>Our Impact Goals</h2>
-            <p>Building Africa&apos;s most impactful education technology platform, one learner at a time.</p>
-          </Reveal>
-          <div className="stats-band" style={{ marginTop: '2rem' }}>
-            {impactGoals.map((g, i) => (
-              <Reveal key={g.label} delay={i * 60}>
-                <div className="stat" style={{ textAlign: 'center' }}>
-                <strong style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}>{g.value}</strong>
-                <span>{g.label}</span>
-                <small style={{ display: 'block', color: 'var(--muted)', fontSize: '0.8rem', marginTop: '0.25rem' }}>{g.sub}</small>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+      {/* Horizon 2035 & Promise — Rich Royal Sapphire Mesh */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-3xl border border-[#1D4ED8]/30 bg-[#0B1535] p-8 text-white shadow-xl sm:p-12">
+            <AmbientVideoLayer opacityClass="opacity-45" />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -top-24 -left-16 h-72 w-72 rounded-full bg-[#1D4ED8]/30 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-[#F59E0B]/20 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 left-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#059669]/15 blur-3xl"
+            />
 
-          <Reveal delay={100}>
-            <div className="about-promise">
-              <h3>Our Promise</h3>
-              <p>
-                At EaglePathway, we do more than teach. We inspire. We mentor. We innovate. We
-                connect. We empower. From a child&apos;s very first classroom experience to graduation
-                from a world-class university — and beyond — we stand beside every learner, helping
-                them unlock their potential and confidently pursue a future without limits.
-              </p>
-              <div style={{ marginTop: '1.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', color: 'var(--navy)', fontWeight: 600 }}>
-                {['Learn', 'Grow', 'Connect', 'Succeed Globally'].map((word) => (
-                  <span key={word} style={{ background: 'var(--orange-light)', color: 'var(--orange)', padding: '0.35rem 1rem', borderRadius: '99px', fontSize: '0.9rem' }}>
-                    {word}
-                  </span>
+            <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-6">
+                <span className="font-mono text-[11px] font-semibold tracking-wider text-[#F59E0B] uppercase">
+                  Horizon 2035 · Our Promise
+                </span>
+                <h2 className="mt-3 text-3xl font-bold tracking-tight text-white">
+                  Built for long-term student outcomes.
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                  From a child&apos;s first home lesson in Addis Ababa or abroad to graduation from a global university, we combine real human accountability with practical software.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {['Learn', 'Grow', 'Connect', 'Succeed Globally'].map((word) => (
+                    <span
+                      key={word}
+                      className="rounded-full border border-[#F59E0B]/35 bg-[#F59E0B]/12 px-3.5 py-1 font-mono text-[11px] font-semibold text-[#FCD34D]"
+                    >
+                      {word}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 lg:col-span-6">
+                {impactGoals.map((g, i) => (
+                  <div
+                    key={g.label}
+                    className="rounded-2xl border border-white/12 bg-white/[0.06] p-5 backdrop-blur-md"
+                  >
+                    <div
+                      className={`font-[family-name:var(--font-display)] text-2xl font-bold tabular-nums ${
+                        i === 0
+                          ? 'text-[#F59E0B]'
+                          : i === 1
+                            ? 'text-[#93C5FD]'
+                            : i === 2
+                              ? 'text-[#34D399]'
+                              : 'text-white'
+                      }`}
+                    >
+                      {g.value}
+                    </div>
+                    <div className="mt-1 text-xs font-semibold text-white">{g.label}</div>
+                    <div className="mt-0.5 text-[11px] text-slate-300">{g.sub}</div>
+                  </div>
                 ))}
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
     </>

@@ -80,7 +80,7 @@ export const placements = [
 
 export const trustPoints = [
   { label: "Honest guidance", detail: "No false guarantees" },
-  { label: "Remote & in-person", detail: "Students across Ethiopia" },
+  { label: "In-person & online", detail: "Addis Ababa & worldwide" },
   { label: "Free consultation", detail: "No obligation to start" },
 ];
 
@@ -324,7 +324,7 @@ export const faqs = [
   {
     question: "Can students outside Addis Ababa work with you?",
     answer:
-      "Yes. We support both in-person and fully remote workflows, including online tutoring and advisory sessions.",
+      "Yes. We provide in-person tutoring across Addis Ababa sub-cities and live 1-on-1 online tutoring and scholarship advising for Ethiopian students anywhere in the world.",
   },
   {
     question: "How early should we start?",

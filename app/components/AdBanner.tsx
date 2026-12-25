@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { Megaphone } from 'lucide-react';
 
 interface AdBannerProps {
   slot: string;
@@ -45,9 +46,12 @@ export default function AdBanner({
           ...style,
         }}
       >
-        <span style={{ fontWeight: 600, color: 'var(--navy)', display: 'block', marginBottom: '0.25rem' }}>
-          📢 Sponsored Educational Opportunity
-        </span>
+        <div style={{ marginBottom: '0.25rem' }}>
+          <span style={{ fontWeight: 600, color: 'var(--navy)', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+            <Megaphone size={15} />
+            <span>Sponsored Educational Opportunity</span>
+          </span>
+        </div>
         Connect with international university partners &amp; scholarship grant providers.
       </div>
     );

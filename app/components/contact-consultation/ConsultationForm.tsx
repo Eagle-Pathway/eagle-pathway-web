@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Check } from 'lucide-react';
+import { Check, GraduationCap, Languages, Landmark, FileText, CheckCircle2 } from 'lucide-react';
 import StepIndicator from './StepIndicator';
 import ServiceSelector from './ServiceSelector';
 import FileUpload from './FileUpload';
@@ -246,7 +246,13 @@ export default function ConsultationForm() {
               <p>To qualify for Eagle Pathway’s consultancy support and Italian university admission, applicants must meet the following minimum requirements:</p>
               
               <div>
-                <h4 style={{ color: 'var(--navy)', marginBottom: '0.25rem' }}>1️⃣ Academic Qualifications</h4>
+                <h4 style={{ color: 'var(--navy)', marginBottom: '0.45rem', display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '1.02rem', fontWeight: 700 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.2rem 0.55rem', borderRadius: '999px', background: 'rgba(15, 29, 69, 0.06)', border: '1px solid var(--line)', color: 'var(--navy)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.04em' }}>
+                    <GraduationCap size={14} style={{ color: 'var(--orange)' }} />
+                    <span>01</span>
+                  </span>
+                  <span>Academic Qualifications</span>
+                </h4>
                 <ul style={{ listStyle: 'disc', marginLeft: '1.5rem', color: 'var(--muted)' }}>
                   <li><strong>Master’s Applicants:</strong> Minimum CGPA of 3.00 / 4.00</li>
                   <li><strong>Bachelor’s Applicants:</strong> Minimum 275 / 600 on Ethiopia’s Grade 12 National Exam</li>
@@ -254,7 +260,13 @@ export default function ConsultationForm() {
               </div>
 
               <div>
-                <h4 style={{ color: 'var(--navy)', marginBottom: '0.25rem' }}>2️⃣ English Language Proficiency</h4>
+                <h4 style={{ color: 'var(--navy)', marginBottom: '0.45rem', display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '1.02rem', fontWeight: 700 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.2rem 0.55rem', borderRadius: '999px', background: 'rgba(15, 29, 69, 0.06)', border: '1px solid var(--line)', color: 'var(--navy)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.04em' }}>
+                    <Languages size={14} style={{ color: 'var(--orange)' }} />
+                    <span>02</span>
+                  </span>
+                  <span>English Language Proficiency</span>
+                </h4>
                 <ul style={{ listStyle: 'disc', marginLeft: '1.5rem', color: 'var(--muted)' }}>
                   <li><strong>IELTS:</strong> 6.5 or above</li>
                   <li><strong>TOEFL:</strong> 90 or above</li>
@@ -267,7 +279,13 @@ export default function ConsultationForm() {
               </div>
 
               <div>
-                <h4 style={{ color: 'var(--navy)', marginBottom: '0.25rem' }}>3️⃣ Bank Statement Requirement</h4>
+                <h4 style={{ color: 'var(--navy)', marginBottom: '0.45rem', display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '1.02rem', fontWeight: 700 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.2rem 0.55rem', borderRadius: '999px', background: 'rgba(15, 29, 69, 0.06)', border: '1px solid var(--line)', color: 'var(--navy)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.04em' }}>
+                    <Landmark size={14} style={{ color: 'var(--orange)' }} />
+                    <span>03</span>
+                  </span>
+                  <span>Bank Statement Requirement</span>
+                </h4>
                 <p style={{ color: 'var(--muted)', marginBottom: '0.5rem' }}>A valid bank statement is mandatory, unless you qualify for a merit-based scholarship.</p>
                 <p style={{ color: 'var(--ink)', fontWeight: 500, fontSize: '0.9rem', marginBottom: '0.25rem' }}>Accepted bank accounts:</p>
                 <ul style={{ listStyle: 'disc', marginLeft: '1.5rem', color: 'var(--muted)' }}>
@@ -279,7 +297,13 @@ export default function ConsultationForm() {
               </div>
 
               <div>
-                <h4 style={{ color: 'var(--navy)', marginBottom: '0.25rem' }}>4️⃣ Required Documents</h4>
+                <h4 style={{ color: 'var(--navy)', marginBottom: '0.45rem', display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '1.02rem', fontWeight: 700 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.2rem 0.55rem', borderRadius: '999px', background: 'rgba(15, 29, 69, 0.06)', border: '1px solid var(--line)', color: 'var(--navy)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.04em' }}>
+                    <FileText size={14} style={{ color: 'var(--orange)' }} />
+                    <span>04</span>
+                  </span>
+                  <span>Required Documents</span>
+                </h4>
                 <p style={{ color: 'var(--ink)', fontWeight: 500, fontSize: '0.9rem', marginBottom: '0.25rem' }}>(Combine and Upload as One File later in the process)</p>
                 <ul style={{ listStyle: 'disc', marginLeft: '1.5rem', color: 'var(--muted)' }}>
                   <li>Passport (valid for at least 1 year)</li>
@@ -292,7 +316,13 @@ export default function ConsultationForm() {
               </div>
 
               <div>
-                <h4 style={{ color: 'var(--navy)', marginBottom: '0.25rem' }}>5️⃣ Commitment &amp; Readiness</h4>
+                <h4 style={{ color: 'var(--navy)', marginBottom: '0.45rem', display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '1.02rem', fontWeight: 700 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.2rem 0.55rem', borderRadius: '999px', background: 'rgba(15, 29, 69, 0.06)', border: '1px solid var(--line)', color: 'var(--navy)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.04em' }}>
+                    <CheckCircle2 size={14} style={{ color: 'var(--orange)' }} />
+                    <span>05</span>
+                  </span>
+                  <span>Commitment &amp; Readiness</span>
+                </h4>
                 <ul style={{ listStyle: 'disc', marginLeft: '1.5rem', color: 'var(--muted)' }}>
                   <li>Applicants must be ready to start immediately.</li>
                   <li>A commitment fee of <strong>5,000 ETB</strong> is required before review — this amount will be deducted from the total package fee.</li>

@@ -182,7 +182,7 @@ export async function POST(request: Request) {
                 ${resumeFileName ? `
                 <tr>
                   <td style="padding:10px 12px;border-bottom:1px solid #f1f5f9;font-weight:600;color:#475569">Attached CV/Resume</td>
-                  <td style="padding:10px 12px;border-bottom:1px solid #f1f5f9;font-weight:700;color:#0f172a">📎 ${escapeHtml(resumeFileName)} (attached to this email)</td>
+                  <td style="padding:10px 12px;border-bottom:1px solid #f1f5f9;font-weight:700;color:#0f172a">Resume Attached: ${escapeHtml(resumeFileName)}</td>
                 </tr>` : ''}
                 ${storedResumeUrl && storedResumeUrl.startsWith('http') ? `
                 <tr>
@@ -209,7 +209,7 @@ export async function POST(request: Request) {
           from: FROM,
           to: [TO],
           replyTo: email,
-          subject: `💼 New Job Application: ${job_title} — ${full_name}`,
+          subject: `New Job Application: ${job_title} — ${full_name}`,
           html,
           attachments,
         });

@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Reveal from '../components/Reveal';
+import { ArrowRight, ArrowUpRight, GraduationCap } from 'lucide-react';
 import Icon from '../components/Icon';
 import ServiceCard from '../components/services/ServiceCard';
-import DestinationCard from '../components/services/DestinationCard';
+import DestinationCard, { type DestinationRegion } from '../components/services/DestinationCard';
 import MentorshipCard from '../components/services/MentorshipCard';
 import ProcessTimeline from '../components/services/ProcessTimeline';
 import FAQ from '../components/services/FAQ';
-import { Check, ArrowRight } from 'lucide-react';
+import AmbientVideoLayer from '../components/AmbientVideoLayer';
 import { site } from '../content/site';
 
 export const metadata: Metadata = {
@@ -20,150 +20,129 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  const services = [
-    {
-      title: '1-on-1 Academic Tutoring & Home Tutors',
-      icon: 'graduation',
-      description: 'Personalized private tutoring in Addis Ababa and online for KG–12, National Exams, Cambridge IGCSE, SAT, and IELTS.',
-      includes: ['48h tutor matching', 'Vetted subject specialists', 'Weekly parent progress reports', 'In-person home & online'],
-      bestFor: 'Students wanting higher grades and exam mastery.',
-      ctaText: 'Explore Tutoring',
-      ctaLink: '/tutoring',
-    },
+  const advisoryServices = [
     {
       title: 'University & Scholarship Strategy Consultation',
       icon: 'target',
-      description: 'A personalized consultation where we analyze your academic background, goals, and opportunities to create a clear study-abroad strategy.',
+      description:
+        'A personalized consultation analyzing your academic background, goals, and opportunities to create a realistic study-abroad roadmap.',
       includes: ['Profile evaluation', 'Suitable countries analysis', 'Scholarship direction', 'Application roadmap'],
       bestFor: "Students who don't know where to start.",
-      ctaText: 'Book Consultation',
     },
     {
       title: 'University Research & Selection',
       icon: 'building',
-      description: 'We research universities that match your academic profile, intended field, budget, and scholarship opportunities.',
-      includes: ['University shortlist', 'Program matching', 'Admission requirements', 'Scholarship opportunities'],
-      bestFor: 'Students struggling to choose universities.',
-      ctaText: 'Book Consultation',
+      description:
+        'We research universities matching your GPA, intended major, budget, and active scholarship cycles.',
+      includes: ['University shortlist', 'Program matching', 'Admission requirements', 'Funding opportunities'],
+      bestFor: 'Students narrowing down target schools.',
     },
     {
       title: 'Application Document Support',
       icon: 'fileEdit',
-      description: 'Professional support preparing competitive application documents.',
-      includes: ['CV improvement', 'Motivation letter', 'Personal statement', 'Recommendation letter guidance'],
-      bestFor: 'Students who want stronger applications.',
-      ctaText: 'Book Consultation',
+      description:
+        'Editorial support crafting admissions-ready personal statements, motivation letters, and academic CVs.',
+      includes: ['CV improvement', 'Motivation letter', 'Personal statement', 'Reference structure'],
+      bestFor: 'Applicants wanting stronger essays.',
     },
     {
       title: 'One-to-One Mentorship',
       icon: 'user',
-      description: 'Personal guidance throughout your complete application journey.',
+      description:
+        'Consistent personal guidance throughout your complete application timeline.',
       includes: ['Weekly meetings', 'Application planning', 'Progress tracking', 'Strategy adjustments'],
-      bestFor: 'Students who want personal support.',
-      ctaText: 'Book Consultation',
+      bestFor: 'Students seeking weekly accountability.',
     },
     {
       title: 'Full Application Management',
       icon: 'star',
-      description: 'Complete support from university selection until submission.',
-      includes: ['University applications', 'Scholarship applications', 'Document preparation', 'Deadline management', 'Final review'],
-      bestFor: 'Students who want a done-with-you experience.',
-      ctaText: 'Book Consultation',
+      description:
+        'Complete coordinated execution from university research until final submission.',
+      includes: ['University applications', 'Scholarship applications', 'Document preparation', 'Deadline management'],
+      bestFor: 'Applicants wanting end-to-end oversight.',
     },
     {
       title: 'Embassy & Visa Preparation',
       icon: 'plane',
-      description: 'Prepare confidently for your student visa process.',
-      includes: ['Interview preparation', 'Common questions', 'Document checklist', 'Mock interviews'],
-      bestFor: 'Students preparing for departure.',
-      ctaText: 'Book Consultation',
+      description:
+        'Structured preparation for your student visa application and embassy interview.',
+      includes: ['Interview preparation', 'Mock Q&A sessions', 'Document checklist', 'Financial proof review'],
+      bestFor: 'Admitted students preparing to travel.',
     },
     {
       title: 'English Test Preparation',
       icon: 'penTool',
-      description: 'Improve your English test performance with structured preparation.',
-      includes: ['IELTS preparation', 'TOEFL preparation', 'Duolingo preparation', 'Practice strategy'],
-      ctaText: 'Book Consultation',
+      description:
+        'Targeted coaching for IELTS, TOEFL, and Duolingo English proficiency requirements.',
+      includes: ['IELTS Academic prep', 'TOEFL iBT coaching', 'Duolingo readiness', 'Timed diagnostics'],
+      bestFor: 'Applicants needing stronger test bands.',
     },
     {
-      title: 'Recommendation Letter Writing',
+      title: 'Recommendation Letter Strategy',
       icon: 'fileEdit',
-      description: 'Transform your achievements and experiences into strong recommendation letters aligned with university expectations.',
-      includes: ['Content strategy', 'Professional structure', 'University-focused writing'],
-      ctaText: 'Book Consultation',
+      description:
+        'Structured achievement briefs so referees write clear, specific letters aligned with university rubrics.',
+      includes: ['Achievement framing', 'Referees brief', 'University alignment', 'Quality review'],
+      bestFor: 'Grad & research applicants.',
     },
     {
       title: 'High School Scholarship Guidance',
       icon: 'graduation',
-      description: 'Support for students targeting international high school scholarships.',
-      includes: ['Profile building', 'Leadership development', 'Essay preparation', 'Interview preparation'],
-      ctaText: 'Book Consultation',
+      description:
+        'Support for secondary school students targeting global high school scholarships and exchange programs.',
+      includes: ['Profile building', 'Extracurricular framing', 'Essay coaching', 'Interview readiness'],
+      bestFor: 'Ambitious high school learners.',
     },
   ];
 
-  const destinations = [
-    { country: 'Europe', flag: '🇪🇺', description: 'Regional scholarships, government grants, and affordable education pathways across the EU.' },
-    { country: 'North America', flag: '🌎', description: 'Graduate programs, assistantships, and university scholarships in the USA and Canada.' },
-    { country: 'Asia', flag: '🌏', description: 'Fully funded government and university scholarships in China, South Korea, and Japan.' },
-    { country: 'Middle East', flag: '🕌', description: 'Fully funded educational opportunities and research programs in the UAE, Qatar, and Saudi Arabia.' },
-    { country: 'Oceania', flag: '🇦🇺', description: 'High-quality research programs and international scholarships in Australia and New Zealand.' },
-    { country: 'Global Online', flag: '💻', description: 'Affordable, flexible online degree programs from top universities worldwide.' },
+  const destinations: Array<{
+    country: string;
+    region: DestinationRegion;
+    description: string;
+  }> = [
+    { country: 'Europe', region: 'eu', description: 'Regional scholarships, government grants, and low-tuition pathways across Germany & Italy.' },
+    { country: 'North America', region: 'na', description: 'Graduate programs, assistantships, and merit scholarships in Canada & the USA.' },
+    { country: 'Asia', region: 'asia', description: 'Fully funded government (CSC / MEXT) and university awards in China, South Korea & Japan.' },
+    { country: 'Middle East', region: 'me', description: 'Fully funded research scholarships and undergraduate grants in UAE, Qatar & Saudi Arabia.' },
+    { country: 'Oceania', region: 'oc', description: 'Graduate research funding and merit pathways in Australia & New Zealand.' },
+    { country: 'Global Online', region: 'online', description: 'Accredited, flexible remote degrees paired with career & scholarship advising.' },
   ];
 
   const mentorships = [
     {
       type: 'Private' as const,
-      description: 'Personalized one-on-one guidance for students who want dedicated support.',
+      description: 'Personalized one-on-one guidance for students seeking dedicated execution support.',
       includes: ['University research', 'Application strategy', 'Document review', 'Scholarship guidance', 'Visa preparation'],
-      ctaText: 'Enroll Now',
+      ctaText: 'Enroll in Private Track',
     },
     {
       type: 'Group' as const,
-      description: 'Affordable learning program where students receive guidance together.',
-      includes: ['Scholarship training', 'Application workshops', 'University research', 'Q&A sessions'],
-      ctaText: 'Join Program',
+      description: 'Collaborative cohort program with structured scholarship workshops & live Q&A.',
+      includes: ['Scholarship training', 'Application workshops', 'University research', 'Weekly live Q&A sessions'],
+      ctaText: 'Join Scholarship Bootcamp',
       isPopular: true,
     },
   ];
 
   const processSteps = [
-    { num: '01', title: 'Profile Assessment', description: 'We understand your academic background and goals.' },
-    { num: '02', title: 'Strategy Development', description: 'We identify universities and scholarship opportunities.' },
-    { num: '03', title: 'Application Preparation', description: 'We build strong documents and applications.' },
-    { num: '04', title: 'Submission & Support', description: 'We guide you until completion.' },
+    { num: '01', title: 'Profile Assessment', description: 'We analyze your academic history, test readiness, and target countries.' },
+    { num: '02', title: 'Strategy Development', description: 'We lock in your university shortlist and scholarship deadlines.' },
+    { num: '03', title: 'Document Building', description: 'Essays, CVs, and reference dossiers refined over structured iterations.' },
+    { num: '04', title: 'Submission & Visa', description: 'Final audits before submission plus post-offer embassy interview prep.' },
   ];
 
   const faqs = [
     {
       question: 'Do you guarantee admission or scholarships?',
-      answer: 'No. Universities and scholarship organizations make final decisions. We provide professional guidance and maximize your chances.',
+      answer: 'No ethical agency can guarantee outcomes—universities and scholarship boards decide independently. We maximize quality, fit, and submission precision.',
     },
     {
       question: 'Who can apply?',
-      answer: "Students from Ethiopia and Africa applying for undergraduate, master's, and scholarship opportunities.",
+      answer: "Students from Ethiopia and across Africa (plus diaspora students worldwide) applying for undergraduate, master's, PhD, and funded programs.",
     },
     {
       question: 'Do you help with visa preparation?',
-      answer: 'Yes, we provide embassy preparation and interview guidance.',
-    },
-  ];
-
-  const trustIndicators = [
-    {
-      title: 'Scholarship Strategy',
-      detail: 'Tailored university shortlists & full-funding roadmaps',
-    },
-    {
-      title: 'Application Support',
-      detail: 'SOPs, CVs, essays & recommendation guidance',
-    },
-    {
-      title: 'Personal Mentorship',
-      detail: '1-on-1 weekly tracking with dedicated advisors',
-    },
-    {
-      title: 'Visa & Test Prep',
-      detail: 'Mock embassy interviews, SAT, IELTS & TOEFL coaching',
+      answer: 'Yes. We provide complete financial dossier checks, document verification checklists, and mock embassy interviews.',
     },
   ];
 
@@ -173,10 +152,7 @@ export default function ServicesPage() {
     mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
     })),
   };
 
@@ -186,129 +162,218 @@ export default function ServicesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
       />
-      {/* Hero Section */}
-      <section className="svc-hero">
-        <div className="container">
-          <div className="svc-hero-grid">
-            <Reveal className="svc-hero-copy">
-              <span className="eyebrow">Global Admissions &amp; Academic Advisory</span>
-              <h1>Your Complete Pathway to Global Education Opportunities</h1>
-              <p>From university selection to scholarship applications and visa preparation, Eagle Pathway provides strategic guidance to help Ethiopian and African students achieve their international education goals.</p>
-              <div className="svc-hero-ctas">
-                <a href="https://forms.gle/eUrPE13Gt2GL4D3y9" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
-                  Scholarship Bootcamp <ArrowRight size={18} />
-                </a>
-                <a href="https://forms.gle/NL2oB6mHHUscnZo9A" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-lg">
-                  Apply with Us
-                </a>
-              </div>
-            </Reveal>
 
-            <Reveal delay={80} className="svc-hero-bento">
-              {trustIndicators.map((indicator, i) => (
-                <div key={i} className="svc-bento-card">
-                  <div className="svc-bento-top">
-                    <div className="svc-trust-icon">
-                      <Check size={14} />
-                    </div>
-                    <strong>{indicator.title}</strong>
-                  </div>
-                  <span>{indicator.detail}</span>
+      {/* Soft Atmospheric Mesh Hero */}
+      <section className="relative overflow-hidden border-b border-[#E2E8F0] bg-[#F8FAFC] pt-14 pb-16 lg:pt-20 lg:pb-20">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 -left-20 h-96 w-96 rounded-full bg-[#1D4ED8]/15 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-12 right-0 h-80 w-80 rounded-full bg-[#F59E0B]/16 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-24 left-1/2 h-80 w-96 -translate-x-1/2 rounded-full bg-[#059669]/12 blur-3xl"
+        />
+        <div aria-hidden className="bg-dot-field pointer-events-none absolute inset-0 opacity-55" />
+
+        <div className="relative mx-auto flex max-w-[1380px] flex-col items-center px-4 text-center sm:px-6 lg:px-8">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#1D4ED8]/20 bg-white/90 px-4 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#0B1535] uppercase shadow-xs backdrop-blur-sm">
+            <span className="h-2 w-2 rounded-full bg-[#059669]" />
+            Global Admissions &amp; Academic Advisory
+          </span>
+
+          <h1 className="mt-6 max-w-4xl text-[clamp(2.4rem,5.4vw,4.35rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#0B1535]">
+            Structured pathways to{' '}
+            <span className="bg-gradient-to-r from-[#1D4ED8] via-[#0B1535] to-[#059669] bg-clip-text text-transparent">
+              global university admissions.
+            </span>
+          </h1>
+
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg">
+            From university shortlisting and scholarship applications to embassy preparation, every engagement follows clear milestones built for Ethiopian and African applicants.
+          </p>
+
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <a
+              href="https://forms.gle/eUrPE13Gt2GL4D3y9"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#0B1535] px-6 text-sm font-semibold text-white shadow-lg shadow-[#0B1535]/15 transition-all hover:bg-[#1D4ED8]"
+            >
+              <span>Scholarship Bootcamp</span>
+              <ArrowUpRight className="h-4 w-4 text-[#F59E0B]" />
+            </a>
+            <a
+              href="https://forms.gle/NL2oB6mHHUscnZo9A"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-full border border-[#CBD5E1] bg-white/90 px-6 text-sm font-semibold text-[#0B1535] backdrop-blur-sm transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
+            >
+              <span>Apply with Us</span>
+              <ArrowUpRight className="h-4 w-4 text-[#1D4ED8]" />
+            </a>
+          </div>
+
+          <div className="mt-12 grid w-full max-w-5xl grid-cols-1 divide-y divide-[#E2E8F0] overflow-hidden rounded-2xl border border-[#1D4ED8]/15 bg-white/90 text-left shadow-sm backdrop-blur-md md:grid-cols-4 md:divide-x md:divide-y-0">
+            {[
+              { k: '01 · 2027 Intake', v: 'China (CSC), Italy (DSU) & Germany', color: 'text-[#1D4ED8]' },
+              { k: '02 · Documents', v: 'SOP, Motivation Letters & CVs', color: 'text-[#D97706]' },
+              { k: '03 · Tracking', v: 'Weekly Portal & Parent Updates', color: 'text-[#059669]' },
+              { k: '04 · Tutoring', v: 'Hotline (+251 985 705 712)', color: 'text-[#0B1535]' },
+            ].map((row) => (
+              <div key={row.k} className="p-5">
+                <div className={`font-mono text-[10px] font-bold uppercase ${row.color}`}>
+                  {row.k}
                 </div>
-              ))}
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section className="section bg-soft">
-        <div className="container">
-          <Reveal className="section-head">
-            <span className="eyebrow">Our Services</span>
-            <h2>Choose the support level that matches your journey.</h2>
-          </Reveal>
-          <div className="svc-grid">
-            {services.map((svc, i) => (
-              <Reveal key={i} delay={i * 50}>
-                <ServiceCard {...svc} icon={<Icon name={svc.icon} size={24} />} />
-              </Reveal>
+                <div className="mt-1.5 text-sm font-semibold text-[#0B1535]">{row.v}</div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Destinations Section */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head text-center">
-            <h2>Scholarship Destinations</h2>
-            <p>Explore some of the top countries we help students reach.</p>
-          </Reveal>
-          <div className="dest-grid">
-            {destinations.map((dest, i) => (
-              <Reveal key={i} delay={i * 60}>
-                <DestinationCard {...dest} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Featured Companion Card for Tutoring + Balanced 3x3 Advisory Grid */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="relative mb-12 flex flex-col justify-between gap-6 overflow-hidden rounded-3xl border border-[#1D4ED8]/25 bg-[#0B1535] p-6 text-white shadow-xl sm:p-8 lg:flex-row lg:items-center">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -top-20 -right-12 h-64 w-64 rounded-full bg-[#1D4ED8]/35 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-64 rounded-full bg-[#F59E0B]/20 blur-3xl"
+            />
 
-      {/* Mentorship Section */}
-      <section className="section bg-navy text-white">
-        <div className="container">
-          <Reveal className="section-head text-center">
-            <span className="eyebrow eyebrow-light">Mentorship Programs</span>
-            <h2 className="text-white">Accelerate Your Success</h2>
-          </Reveal>
-          <div className="mentor-grid">
-            {mentorships.map((mentor, i) => (
-              <Reveal key={i} delay={i * 100}>
-                <MentorshipCard {...mentor} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process Section */}
-      <section className="section">
-        <div className="container">
-          <Reveal className="section-head text-center">
-            <span className="eyebrow">Process</span>
-            <h2>How Eagle Pathway Works</h2>
-          </Reveal>
-          <Reveal>
-            <ProcessTimeline steps={processSteps} />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="section bg-soft">
-        <div className="container">
-          <Reveal className="section-head text-center">
-            <span className="eyebrow">FAQ</span>
-            <h2>Common Questions</h2>
-          </Reveal>
-          <Reveal>
-            <FAQ questions={faqs} />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="section cta-section">
-        <div className="container">
-          <Reveal className="cta-box text-center">
-            <h2>Ready to Start Your Study Abroad Journey?</h2>
-            <p>Get expert guidance and build a stronger path toward international education.</p>
-            <div className="hero-ctas justify-center">
-              <a href="https://forms.gle/eUrPE13Gt2GL4D3y9" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">Scholarship Bootcamp</a>
-              <a href="https://forms.gle/NL2oB6mHHUscnZo9A" target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-lg" style={{ background: '#fff' }}>Apply with Us</a>
+            <div className="relative flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#F59E0B]/30 bg-[#F59E0B]/15 text-[#F59E0B]">
+                <GraduationCap className="h-6 w-6" />
+              </div>
+              <div>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#F59E0B] uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+                  Academic Foundation Track
+                </span>
+                <h2 className="mt-1 text-xl font-bold text-white sm:text-2xl">
+                  1-on-1 Academic Tutoring &amp; Home Tutors
+                </h2>
+                <p className="mt-1.5 max-w-2xl text-sm text-slate-300">
+                  Vetted private tutors in-person across Addis Ababa and live online worldwide for KG–12, National Exams, Cambridge IGCSE, SAT, and IELTS.
+                </p>
+              </div>
             </div>
-          </Reveal>
+            <Link
+              href="/tutoring"
+              className="relative inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0B1535] shadow-md transition-all hover:bg-[#F59E0B] hover:text-[#0B1535]"
+            >
+              <span>Explore Tutoring Desk</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#1D4ED8]/20 bg-[#EFF6FF] px-3.5 py-1 font-mono text-[11px] font-semibold text-[#1D4ED8] uppercase">
+              Advisory Services
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0B1535] sm:text-4xl">
+              Choose the support level that matches your journey.
+            </h2>
+          </div>
+
+          {/* Balanced 3x3 grid (9 items, ZERO orphan cards) */}
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {advisoryServices.map((svc, i) => (
+              <ServiceCard
+                key={svc.title}
+                {...svc}
+                index={String(i + 1).padStart(2, '0')}
+                icon={<Icon name={svc.icon} size={20} />}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Destinations */}
+      <section className="border-y border-[#E2E8F0] bg-[#F8FAFC] py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#059669]/25 bg-[#ECFDF5] px-3.5 py-1 font-mono text-[11px] font-semibold text-[#059669] uppercase">
+              Destinations
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0B1535] sm:text-4xl">
+              Scholarship Regions We Target
+            </h2>
+          </div>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {destinations.map((dest) => (
+              <DestinationCard key={dest.country} {...dest} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mentorship Tracks — Rich Royal Sapphire Mesh + Motion Video */}
+      <section className="relative overflow-hidden bg-[#0B1535] py-16 text-white lg:py-20">
+        <AmbientVideoLayer opacityClass="opacity-45" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#1D4ED8]/30 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-24 right-1/4 h-80 w-80 rounded-full bg-[#F59E0B]/18 blur-3xl"
+        />
+
+        <div className="relative mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <span className="font-mono text-[11px] font-semibold tracking-wider text-[#F59E0B] uppercase">
+              Mentorship Cohorts
+            </span>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Choose Private 1-on-1 or Group Bootcamp
+            </h2>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {mentorships.map((mentor) => (
+              <MentorshipCard key={mentor.type} {...mentor} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/30 bg-[#FFFBEB] px-3.5 py-1 font-mono text-[11px] font-semibold text-[#B45309] uppercase">
+              Process
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0B1535] sm:text-4xl">
+              How Our Advisory Workflow Runs
+            </h2>
+          </div>
+          <div className="mt-10">
+            <ProcessTimeline steps={processSteps} />
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#1D4ED8]/20 bg-[#EFF6FF] px-3.5 py-1 font-mono text-[11px] font-semibold text-[#1D4ED8] uppercase">
+              FAQ
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0B1535] sm:text-4xl">
+              Common Questions
+            </h2>
+          </div>
+          <FAQ questions={faqs} />
         </div>
       </section>
     </>
