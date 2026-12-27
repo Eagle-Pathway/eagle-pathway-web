@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Briefcase, Lock, MapPin, Clock, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, BookOpen, Briefcase, Lock, MapPin, Clock, CheckCircle2 } from 'lucide-react';
 import { Career, isCareerOpen } from './careersData';
 
 interface Props {
@@ -65,6 +65,29 @@ export default function CareersClient({ initialCareers }: Props) {
       {/* Open Roles List */}
       <section className="bg-[#F8FAFC] py-14 lg:py-20">
         <div className="mx-auto max-w-[1060px] px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-col justify-between gap-4 rounded-2xl border border-blue-200/80 bg-white p-5 shadow-sm sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-[#1A2B5F]">
+                <BookOpen className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="text-sm font-bold text-[#0F1D45]">
+                  Applying for a Tutoring Position?
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-600">
+                  Review our Teaching Standards, 15-Hour Academy Curriculum, and Demo Evaluation Rubric before your demo lesson.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/resources"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#0F1D45] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1A2B5F]"
+            >
+              <span>Open Tutor Academy Hub</span>
+              <ArrowRight className="h-3.5 w-3.5 text-amber-400" />
+            </Link>
+          </div>
+
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3.5 py-1 font-mono text-xs font-bold text-amber-800 uppercase">

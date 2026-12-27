@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {
   Mail,
   MapPin,
@@ -9,6 +10,7 @@ import {
   GraduationCap,
   Clock,
   MessageSquare,
+  BookOpen,
 } from 'lucide-react';
 import ContactForm from '../components/ContactForm';
 import { site } from '../content/site';
@@ -223,6 +225,24 @@ export default function ContactPage() {
                     </div>
                     <ArrowUpRight className="h-4 w-4 text-[#1A2B5F] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
+
+                  <Link
+                    href="/resources"
+                    className="group flex items-center justify-between rounded-xl border border-amber-200/80 bg-amber-50/50 px-4 py-3.5 transition-all hover:border-amber-400 hover:bg-amber-50"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
+                        <BookOpen className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <div className="text-[11px] font-semibold text-amber-800 uppercase">
+                          Tutor Onboarding
+                        </div>
+                        <div className="font-bold text-[#0F1D45]">Academy &amp; Standards</div>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 text-amber-700 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
                 </div>
               </div>
 

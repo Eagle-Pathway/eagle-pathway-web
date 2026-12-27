@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {
   Phone,
   Send,
@@ -11,6 +12,7 @@ import {
   Headphones,
   Scale,
   AlertCircle,
+  BookOpen,
 } from 'lucide-react';
 import FAQ from '../components/services/FAQ';
 import { site } from '../content/site';
@@ -350,6 +352,15 @@ export default function TermsPage() {
                   </li>
                 ))}
               </ul>
+              <div className="mt-5 border-t border-slate-100 pt-4">
+                <Link
+                  href="/resources"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0F1D45] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1A2B5F]"
+                >
+                  <BookOpen className="h-3.5 w-3.5 text-amber-400" />
+                  <span>Read Teaching Standards &amp; Tutor Academy</span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>

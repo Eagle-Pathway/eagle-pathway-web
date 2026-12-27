@@ -101,6 +101,11 @@ export default function Footer() {
                   Telegram Community
                 </a>
               </li>
+              <li>
+                <Link href="/resources" className="transition-colors hover:text-[#FBBF24]">
+                  Resources
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -134,6 +139,11 @@ export default function Footer() {
               <li>
                 <Link href="/tutoring" className="transition-colors hover:text-[#FBBF24]">
                   Tutoring &amp; Tutors
+                </Link>
+              </li>
+              <li>
+                <Link href="/resources" className="transition-colors hover:text-[#FBBF24]">
+                  Tutor Academy &amp; Resources
                 </Link>
               </li>
               <li>

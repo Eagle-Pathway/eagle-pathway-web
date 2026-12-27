@@ -2,7 +2,7 @@
 
 import { useState, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, CheckCircle2, Send, Loader2, UploadCloud, FileText, X, Share2, Check, Lock } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle2, Send, Loader2, UploadCloud, FileText, X, Share2, Check, Lock } from 'lucide-react';
 import { Career, isCareerOpen } from './careersData';
 
 interface Props {
@@ -257,6 +257,46 @@ export default function JobDetailView({ job }: Props) {
           </ul>
         </div>
       )}
+
+      {/* Tutor Standards Preparation Banner */}
+      <div
+        style={{
+          marginBottom: '2rem',
+          borderRadius: '14px',
+          border: '1px solid #bfdbfe',
+          background: '#eff6ff',
+          padding: '1rem 1.25rem',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '0.75rem',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem', maxWidth: '580px' }}>
+          <BookOpen size={18} style={{ color: '#1d4ed8', flexShrink: 0, marginTop: '2px' }} />
+          <div style={{ fontSize: '0.88rem', color: '#1e293b', lineHeight: 1.55 }}>
+            <strong>Tutor Candidates:</strong> Review Eagle&apos;s Teaching Standards, 15-Hour Academy Curriculum, and Demo Evaluation Rubric before submitting your application.
+          </div>
+        </div>
+        <Link
+          href="/resources"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            borderRadius: '999px',
+            background: '#0b1535',
+            color: '#ffffff',
+            padding: '0.5rem 1rem',
+            fontSize: '0.8rem',
+            fontWeight: 700,
+            textDecoration: 'none',
+          }}
+        >
+          Visit Tutor Academy Hub
+        </Link>
+      </div>
 
       {/* In-Page Application Form or Closed Notice */}
       <div
