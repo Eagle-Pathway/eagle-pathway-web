@@ -534,7 +534,7 @@ export default function TutoringPage() {
                   Applying to Teach with Eagle or Onboarding as a Tutor?
                 </h3>
                 <p className="mt-1 text-sm text-[#475569]">
-                  Read our Teaching Standards, 15-hour Tutor Academy Curriculum, Demo Assessment Rubric, and progress templates.
+                  Read our Universal Teaching Standards, 15-hour Tutor Academy Curriculum, Demo Rubric, Session Templates, and Family &amp; Learner Guide.
                 </p>
               </div>
             </div>

@@ -13,9 +13,9 @@ import ResourcesHubClient from '../components/resources/ResourcesHubClient';
 import { site } from '../content/site';
 
 export const metadata: Metadata = {
-  title: 'Eagle Tutor Academy & Resources | Teaching Standards & Training | Eagle Pathway',
+  title: 'Eagle Tutor Academy & Resources v3.0 | Teaching Standards & Training | Eagle Pathway',
   description:
-    'Official Eagle Tutor Academy & Resources hub for tutors across Addis Ababa and worldwide online: Teaching & Learning Standards, 15-hour Tutor Academy Curriculum, Demo Assessment Rubric, Grade 9 Math Diagnostic, Student Learning Plan, and Parent Monthly Report templates.',
+    'Official Eagle Tutor Academy & Resources (Version 3.0) for tutors, academic coordinators, and families: Universal Teaching & Practice Standards, 15-Hour Curriculum, Tutor Selection Rubric, Baseline Diagnostic Toolkit, Individual Learning Plan, Monthly Progress Report, Session Plan, and Family & Learner Guide.',
   alternates: {
     canonical: `${site.url}/resources`,
   },
@@ -83,7 +83,7 @@ export default function ResourcesPage() {
                   href="#library"
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/8 px-6 py-3 text-sm font-semibold text-white transition-all hover:border-white/45 hover:bg-white/15"
                 >
-                  <span>Browse All 6 Resources</span>
+                  <span>Browse All 8 Resources</span>
                 </a>
               </div>
             </div>
@@ -92,7 +92,7 @@ export default function ResourcesPage() {
               <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md">
                 <div className="flex items-center justify-between border-b border-white/12 pb-3.5">
                   <span className="font-mono text-[11px] font-semibold tracking-wider text-[#FBBF24] uppercase">
-                    Operational Pack v1.0 · Public Hub
+                    Operational Library v3.0 · Public Hub
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#059669]/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300 uppercase">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -104,19 +104,19 @@ export default function ResourcesPage() {
                   <li className="flex items-start gap-3">
                     <FileCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FBBF24]" />
                     <span>
-                      <strong className="text-white">Standards &amp; 15h Academy:</strong> 10 teaching standards and 8 training modules readable directly on the web.
+                      <strong className="text-white">Universal Standards &amp; 15h Academy:</strong> 8 core standards, 6-stage lesson cycle, and 8 foundation modules readable online.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                     <span>
-                      <strong className="text-white">Transparent Demo Rubric:</strong> Full behavioral indicators and score weights shared upfront before evaluation.
+                      <strong className="text-white">Rubric &amp; Diagnostic Toolkit:</strong> Weighted demo rubric (9 criteria) and curriculum-neutral learner baseline framework.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
                     <span>
-                      <strong className="text-white">Classroom Templates:</strong> Editable DOCX copies for the Grade 9 diagnostic, Student ILP, and Monthly Parent Report.
+                      <strong className="text-white">Templates &amp; Family Guide:</strong> Editable DOCX files for Learning Plans, Session Plans, Monthly Reports, and the Family Guide.
                     </span>
                   </li>
                 </ul>
@@ -142,10 +142,10 @@ export default function ResourcesPage() {
                   Tutor Support &amp; Onboarding Desk
                 </span>
                 <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-                  Ready for verification or need tutor answer keys?
+                  Ready for practicum verification or tutor onboarding?
                 </h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                  Verified Eagle tutors receive restricted answer guides, internal coordinator checklists, and student placement briefings through our tutoring coordinator team.
+                  Verified Eagle tutors receive candidate assessment details, internal evaluator guidelines, and student placement briefings directly through our tutoring coordinator team.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">

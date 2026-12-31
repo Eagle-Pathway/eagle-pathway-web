@@ -15,11 +15,11 @@ import {
   Layers,
   ShieldCheck,
   Users,
-  ChevronDown,
-  ChevronUp,
+  HeartHandshake,
+  Globe2,
 } from 'lucide-react';
 import {
-  curriculumSequence,
+  supportedCurricula,
   resourceCategories,
   resourcesData,
   type ResourceDoc,
@@ -40,28 +40,34 @@ const categoryStyles: Record<
     iconBg: 'border-[#1D4ED8]/20 bg-[#EFF6FF] text-[#1D4ED8]',
     icon: BookOpen,
   },
-  'Evaluation & Screening': {
+  'Evaluation & Diagnostics': {
     topBar: 'bg-[#F59E0B]',
     badgeBg: 'border-[#F59E0B]/30 bg-[#FFFBEB] text-[#B45309]',
     iconBg: 'border-[#F59E0B]/25 bg-[#FFFBEB] text-[#D97706]',
     icon: ClipboardCheck,
   },
-  'Templates & Reporting': {
+  'Planning & Session Tools': {
     topBar: 'bg-[#059669]',
     badgeBg: 'border-[#059669]/25 bg-[#ECFDF5] text-[#047857]',
     iconBg: 'border-[#059669]/20 bg-[#ECFDF5] text-[#059669]',
     icon: FileSpreadsheet,
+  },
+  'Family & Reporting': {
+    topBar: 'bg-[#0B1535]',
+    badgeBg: 'border-[#0B1535]/20 bg-[#F1F5F9] text-[#0B1535]',
+    iconBg: 'border-[#0B1535]/20 bg-[#F1F5F9] text-[#0B1535]',
+    icon: HeartHandshake,
   },
 };
 
 const onboardingFlow = [
   {
     step: '01',
-    title: 'Adopt Core Standards',
+    title: 'Adopt Universal Standards',
     docNumber: 'Document 01',
     slug: 'teaching-and-learning-standards',
     summary:
-      'Review our 10 non-negotiable standards covering preparation, lesson structure, active checks, safeguarding, and parent communication.',
+      'Review our 8 core standards, 6-stage Eagle lesson cycle, differentiation, and safeguarding expectations across all curricula.',
   },
   {
     step: '02',
@@ -69,45 +75,47 @@ const onboardingFlow = [
     docNumber: 'Document 02',
     slug: 'tutor-academy-curriculum',
     summary:
-      'Work through all eight training modules, practicum requirements, and classroom pedagogy before taking your live demo session.',
+      'Work through the 8 foundation modules, meet completion thresholds (80% check, 75% micro-teach), and finish your subject practicum.',
   },
   {
     step: '03',
-    title: 'Prepare for Demo Evaluation',
-    docNumber: 'Document 03',
+    title: 'Pass Demo & Run Diagnostics',
+    docNumber: 'Documents 03–04',
     slug: 'tutor-assessment-rubric',
     summary:
-      'Understand the weighted scoring rubric used to evaluate subject mastery, clarity, questioning, and safeguard habits.',
+      'Prepare using the 9-criterion weighted demo rubric, then diagnose student starting points and prerequisite gaps before teaching.',
   },
   {
     step: '04',
-    title: 'Run Diagnostics & Reports',
-    docNumber: 'Documents 04–06',
-    slug: 'grade-9-math-diagnostic',
+    title: 'Plan, Track & Partner with Families',
+    docNumber: 'Documents 05–08',
+    slug: 'student-individual-learning-plan',
     summary:
-      'Baseline student skills, formalize a 12-week Individual Learning Plan, and send structured monthly progress reports to families.',
+      'Manage Individual Learning Plans, single-lesson plans, monthly parent progress reports, and share the Family & Learner Guide.',
   },
 ];
 
 export default function ResourcesHubClient() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [showCurriculum, setShowCurriculum] = useState<boolean>(false);
 
   const filteredDocs =
     selectedCategory === 'All'
       ? resourcesData
       : resourcesData.filter((doc) => doc.category === selectedCategory);
 
-  const categoryCounts = {
+  const categoryCounts: Record<string, number> = {
     All: resourcesData.length,
     'Standards & Training': resourcesData.filter(
       (d) => d.category === 'Standards & Training'
     ).length,
-    'Evaluation & Screening': resourcesData.filter(
-      (d) => d.category === 'Evaluation & Screening'
+    'Evaluation & Diagnostics': resourcesData.filter(
+      (d) => d.category === 'Evaluation & Diagnostics'
     ).length,
-    'Templates & Reporting': resourcesData.filter(
-      (d) => d.category === 'Templates & Reporting'
+    'Planning & Session Tools': resourcesData.filter(
+      (d) => d.category === 'Planning & Session Tools'
+    ).length,
+    'Family & Reporting': resourcesData.filter(
+      (d) => d.category === 'Family & Reporting'
     ).length,
   };
 
@@ -115,7 +123,7 @@ export default function ResourcesHubClient() {
     {
       title: 'All',
       description:
-        'All six published operational standards, tutor academy training modules, demo rubrics, screening assessments, and templates.',
+        'All eight Version 3.0 operational standards, tutor academy training modules, demo rubrics, diagnostic toolkits, session templates, and family guides.',
     },
     ...resourceCategories,
   ];
@@ -124,26 +132,26 @@ export default function ResourcesHubClient() {
 
   return (
     <>
-      {/* How Tutors Use This Hub */}
+      {/* How Tutors & Families Use This Hub */}
       <section className="border-b border-[#E2E8F0] bg-white py-14 lg:py-16">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#1D4ED8]/20 bg-[#EFF6FF] px-3.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#1D4ED8] uppercase">
                 <Layers className="h-3.5 w-3.5" />
-                Recommended Workflow
+                Operational Workflow · Version 3.0
               </span>
               <h2 className="mt-4 text-2xl font-bold tracking-tight text-[#0B1535] sm:text-3xl">
-                How new and active Eagle tutors use these materials
+                How tutors, coordinators, and families use these resources
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#475569] sm:text-base">
-                Read the standards and academy curriculum online first, inspect the assessment rubric before your demo, and download editable templates as assignments begin.
+                Study the universal standards and 15-hour academy curriculum online first, prepare with the selection rubric and diagnostic toolkit, and download editable templates for active tutoring and family updates.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#0B1535]">
                 <CheckCircle2 className="h-3.5 w-3.5 text-[#059669]" />
-                6 Published Documents
+                8 Published Documents
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#0B1535]">
                 <FileText className="h-3.5 w-3.5 text-[#1D4ED8]" />
@@ -192,7 +200,7 @@ export default function ResourcesHubClient() {
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/30 bg-[#FFFBEB] px-3.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#B45309] uppercase">
                 <GraduationCap className="h-3.5 w-3.5" />
-                Operational Library · v1.0 Public Edition
+                Operational Library · v3.0 Public Edition
               </span>
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0B1535] sm:text-4xl">
                 Browse All Academy &amp; Practice Documents
@@ -239,8 +247,8 @@ export default function ResourcesHubClient() {
             </p>
           )}
 
-          {/* Balanced Document Cards Grid */}
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {/* Balanced 2-column Grid (8 docs = 4 clean rows; 2 per category = 1 clean row) */}
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
             {filteredDocs.map((doc) => {
               const style = categoryStyles[doc.category];
               const IconComponent = style.icon;
@@ -316,47 +324,34 @@ export default function ResourcesHubClient() {
             })}
           </div>
 
-          {/* Curriculum Alignment & Public Governance Notice */}
+          {/* Universal Curricula & Governance Notice */}
           <div className="mt-12 grid gap-6 lg:grid-cols-12">
             <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-7 lg:col-span-7">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <span className="inline-flex items-center gap-2 rounded-full border border-[#059669]/25 bg-[#ECFDF5] px-3 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#047857] uppercase">
-                    Curriculum Alignment Verified
+                    <Globe2 className="h-3 w-3" />
+                    Curriculum-Neutral Architecture · v3.0
                   </span>
                   <h3 className="mt-3 text-lg font-bold text-[#0B1535]">
-                    Ethiopian Ministry Grade 9 Mathematics Alignment
+                    Built for Every Grade, Subject, and Syllabus
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
-                    Diagnostic assessment topics map against the Ethiopian Ministry of Education Grade 9 Mathematics textbook units. Unit 3 equations items (Q19–Q20) act as a readiness probe for upcoming units.
+                    Version 3.0 applies across all grade levels, delivery modes (Addis Ababa in-person and global online), and approved curricula. Tutors must confirm the learner&apos;s exact syllabus version, textbook edition, and taught topics before planning.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setShowCurriculum((prev) => !prev)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#0B1535] transition-colors hover:border-[#1D4ED8] hover:text-[#1D4ED8]"
-                >
-                  <span>{showCurriculum ? 'Hide 9 Units' : 'View 9 Units'}</span>
-                  {showCurriculum ? (
-                    <ChevronUp className="h-3.5 w-3.5" />
-                  ) : (
-                    <ChevronDown className="h-3.5 w-3.5" />
-                  )}
-                </button>
               </div>
 
-              {showCurriculum && (
-                <div className="mt-5 grid gap-2 border-t border-[#E2E8F0] pt-4 sm:grid-cols-3">
-                  {curriculumSequence.map((unit) => (
-                    <div
-                      key={unit}
-                      className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-medium text-[#0B1535]"
-                    >
-                      {unit}
-                    </div>
-                  ))}
-                </div>
-              )}
+              <div className="mt-5 grid gap-2 border-t border-[#E2E8F0] pt-4 sm:grid-cols-3">
+                {supportedCurricula.map((item) => (
+                  <div
+                    key={item}
+                    className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-medium text-[#0B1535]"
+                  >
+                    {item}
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="rounded-2xl border border-[#E2E8F0] border-t-4 border-t-[#F59E0B] bg-white p-6 shadow-sm sm:p-7 lg:col-span-5">
@@ -366,10 +361,10 @@ export default function ResourcesHubClient() {
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-[#0B1535]">
-                    Public Governance &amp; Credential Notice
+                    Public Governance &amp; Operational Notes
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#475569]">
-                    Internal evaluator score sheets, facilitator scripts, and diagnostic marking keys are excluded from public pages and issued only to verified onboarding tutors. Completion of Eagle Tutor Academy prepares tutors for Eagle engagements and is an internal training benchmark rather than a government-issued teaching license.
+                    Internal candidate intake sheets, evaluator scorecards, and facilitator notes are withheld from public downloads and issued directly to verified tutors. Completing the 15-hour foundation course must be followed by a subject- and grade-specific practicum before independent teaching. These resources are Eagle operational frameworks — not government-issued standards or accredited qualifications.
                   </p>
                 </div>
               </div>

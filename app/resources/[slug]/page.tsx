@@ -273,7 +273,7 @@ export default async function ResourceDetailPage({
               <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-[#0B1535] uppercase">
                   <BookOpen className="h-4 w-4 text-[#1D4ED8]" />
-                  <span>All 6 Pack Documents</span>
+                  <span>All 8 Library Documents</span>
                 </div>
                 <div className="mt-3 space-y-1.5">
                   {resourcesData.map((other) => {
@@ -388,7 +388,7 @@ export default async function ResourceDetailPage({
               {/* Tutoring Desk Footer Strip */}
               <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:flex-row sm:items-center print:hidden">
                 <div className="text-xs text-[#475569]">
-                  <strong className="text-[#0B1535]">Need restricted answer keys or onboarding help?</strong>{' '}
+                  <strong className="text-[#0B1535]">Questions about practicum approval or onboarding?</strong>{' '}
                   Contact the Eagle tutoring coordination desk.
                 </div>
                 <div className="flex flex-wrap gap-2.5">
